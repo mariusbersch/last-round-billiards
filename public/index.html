@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Last round billiards</title>
+<meta name="claude:search" content="A cartoon 3D eight-ball pool game in a smoky pub full of battered, floppy outlaw animals with cowboy names. Pick one, walk the bar in first person, shoot with realistic physics, spin and jump shots, and fetch the white ball by hand when it drops. Drinks change how steady the cue is, and a jukebox plays nine original heartbroken bar-rock songs. There is also a knife game, darts, arm wrestling, beer sliding and cue fights. Play the computer, a friend on one device, or friends online with a table code. Also known as: billiards, 8-ball, pub pool, drunk pool game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--wine:#3a1420;--deep:#250b14;--foam:#fff3dc;--beer:#f2a93b;--felt:#1d8a86;--red:#e2483d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--deep);color:var(--foam);font:16px/1.4 'Nunito Sans',system-ui,sans-serif;overscroll-behavior:none}
+h1,h2,b,button{font-family:'Lilita One','Arial Rounded MT Bold',system-ui,sans-serif;font-weight:400}
+button{border:0;color:var(--foam);background:var(--wine);border-radius:14px;min-height:44px;padding:8px 14px;font-size:17px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--foam);outline-offset:2px}
+[hidden]{display:none!important}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#hud{position:fixed;inset:0;pointer-events:none;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+#hud button,#hud .grab{pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c" aria-label="Pool table"></canvas>
+
+<style>
+#top{display:grid;grid-template-columns:minmax(0,300px) auto minmax(0,300px);justify-content:space-between;gap:8px}
+.plate{background:var(--wine);border-radius:16px;padding:7px 12px 9px;opacity:.72;transition:opacity .2s,box-shadow .2s}
+.plate.on{opacity:1;box-shadow:0 0 0 3px var(--beer)}
+.plate b{display:block;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots{display:flex;gap:3px;height:14px;margin:3px 0 5px}
+.dots i{width:13px;height:13px;border-radius:50%;flex:0 1 13px;background:#0003}
+.gauge{position:relative;height:9px;border-radius:9px;background:var(--deep);overflow:hidden}
+.gauge s{position:absolute;left:12%;width:20%;top:0;bottom:0;background:#4d8f5c}
+.gauge i{position:absolute;left:0;top:0;bottom:0;background:var(--beer);border-radius:9px;opacity:.92}
+.state{font-size:13px;font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mid{display:flex;flex-direction:column;gap:6px}
+#mid button{min-width:62px;padding:6px 10px;font-size:15px}
+#toast{position:absolute;left:50%;top:128px;transform:translateX(-50%);background:var(--foam);color:var(--wine);font:400 19px 'Lilita One',system-ui;padding:8px 18px;border-radius:14px;text-align:center;max-width:86vw;width:max-content;transition:opacity .25s}
+#toast:empty{opacity:0;transition:none}
+#pip{position:fixed;pointer-events:none;border:4px solid var(--beer);border-radius:14px;box-shadow:0 0 0 5px var(--wine);display:flex;align-items:end;justify-content:center;text-align:center;font:700 15px/1.25 'Nunito Sans',system-ui;text-shadow:0 1px 2px #000,0 0 7px #000;padding:8px}
+#bar{position:absolute;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));display:flex;gap:8px;align-items:end}
+#bar button{width:74px;height:86px;padding:4px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:end;font-size:14px;line-height:1.1;position:relative}
+#bar svg{width:38px;height:44px}
+#spin{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:112px;width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff 0 55%,#e6d8bd 56%);touch-action:none;cursor:crosshair;box-shadow:0 0 0 5px var(--wine)}
+#spin::before{content:"";position:absolute;inset:21%;border:2px dashed #3a142055;border-radius:50%}
+#dot{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--red);left:50%;top:50%;margin:-10px}
+#power{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:62px;height:min(300px,44vh);background:var(--wine);border-radius:31px;touch-action:none;cursor:ns-resize}
+#power::before{content:"";position:absolute;left:28px;right:28px;top:26px;bottom:26px;background:linear-gradient(var(--foam),var(--beer),var(--red));border-radius:4px}
+#knob{position:absolute;left:5px;top:5px;width:52px;height:52px;border-radius:50%;background:var(--beer);color:var(--wine);display:grid;place-items:center;font:400 14px 'Lilita One',system-ui}
+#elev{position:absolute;left:calc(max(14px,env(safe-area-inset-left)) + 104px);bottom:107px;width:48px;height:98px;border-radius:24px;background:var(--wine);touch-action:none;cursor:ns-resize}
+#elev span{position:absolute;top:-22px;left:-6px;right:-6px;text-align:center;font:400 14px 'Lilita One',system-ui;text-shadow:0 1px 3px #000}
+#ek{position:absolute;left:4px;bottom:0;margin:0 0 4px;width:40px;height:36px;border-radius:20px;background:var(--felt);display:grid;place-items:center;font:400 14px 'Lilita One',system-ui}
+#joy{display:none;position:absolute;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;background:#3a1420bb;touch-action:none;box-shadow:inset 0 0 0 3px #fff3dc44}
+#jk{position:absolute;left:35px;top:35px;width:54px;height:54px;border-radius:50%;background:var(--foam)}
+#tw{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(122px,calc(env(safe-area-inset-top) + 116px));display:flex;flex-direction:row-reverse;align-items:start;gap:7px}#tauntB{background:var(--red)}#duel{display:none;position:absolute;inset:0;pointer-events:none}#hud.brawl #duel{display:block}#hud.brawl #top,#hud.brawl #bar,#hud.brawl #spin,#hud.brawl #elev,#hud.brawl #aimT,#hud.brawl #power,#hud.brawl #joy,#hud.brawl #walkT,#hud.brawl #acts,#hud.brawl #cross,#hud.brawl #tw,#hud.brawl #mw{display:none!important}
+.fb{position:absolute;top:12px;left:14px;background:var(--wine);border-radius:16px;padding:8px 14px}.fb+.fb{left:auto;right:14px;text-align:right}.fb b{font-size:20px}.fb svg{width:28px;margin:2px}
+#duel p{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);width:max-content;max-width:86vw;text-align:center;font-weight:800;text-shadow:0 1px 4px #000;margin:0}
+#pad0,#pad1{position:absolute;bottom:18px;left:14px;display:flex;gap:10px}#pad1{left:auto;right:14px;flex-direction:row-reverse}#pad1[hidden]{display:none}#duel button{width:112px;height:84px;font-size:22px;touch-action:none;background:var(--red)}#duel button+button{background:#2a7fa8}
+#fightB{position:absolute;left:50%;top:176px;transform:translateX(-50%);background:var(--red);font-size:18px}
+@media(max-width:900px){#mS{top:128px!important;font-size:24px!important}}@media(max-width:560px){#duel button{width:84px;height:74px;font-size:18px}#pad0,#pad1{gap:6px}}
+#mini{display:none;position:absolute;inset:0}#hud.mini #mini{display:block}#hud.mini #top,#hud.mini #bar,#hud.mini #spin,#hud.mini #elev,#hud.mini #aimT,#hud.mini #power,#hud.mini #joy,#hud.mini #walkT,#hud.mini #acts,#hud.mini #cross,#hud.mini #tw,#hud.mini #mw,#hud.mini #fightB{display:none!important}
+#mP{position:absolute;left:14px;top:12px;max-width:min(340px,66vw);background:var(--wine);border-radius:16px;padding:10px 16px;font-size:15px}#mP b{display:block;font-size:24px}#mS{position:absolute;left:50%;top:20px;transform:translateX(-50%);font:400 30px/1.1 'Lilita One',system-ui;text-shadow:0 2px 0 #250b14,0 0 9px #250b14;text-align:center;width:max-content;max-width:92vw}
+#mG{position:absolute;left:50%;bottom:122px;transform:translateX(-50%);width:min(340px,80vw);height:18px;border-radius:9px;background:var(--deep);overflow:hidden}#mG[hidden]{display:none}#mG i{display:block;height:100%;background:var(--beer)}
+#mB{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:170px;height:84px;font-size:26px;background:var(--red);touch-action:none}#mX{position:absolute;right:14px;top:12px}
+#mw,#tw{z-index:5}#mw{position:absolute;right:max(12px,env(safe-area-inset-right));top:calc(max(122px,env(safe-area-inset-top) + 116px) + 51px);display:flex;flex-direction:row-reverse;align-items:start;gap:7px}#box{pointer-events:auto;background:var(--deep);border-radius:18px;padding:12px;width:min(330px,70vw)}#now{margin:0 0 8px;font-weight:800}#tunes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}#tunes button{font-size:15px;padding:6px}#tunes [aria-pressed=true]{background:var(--beer);color:var(--wine)}#singB{width:100%;margin-bottom:8px;font-size:15px;padding:6px}#vol{accent-color:var(--beer);background:none;padding:0;min-height:34px}
+#jeers{display:grid;grid-template-columns:1fr 1fr;gap:6px}#jeers button{font-size:16px}
+#walkT{display:none;position:absolute;left:calc(max(18px,env(safe-area-inset-left)) + 136px);bottom:max(18px,env(safe-area-inset-bottom));flex-direction:column-reverse;gap:7px}
+#markB{background:#2a7fa8}
+#aimT{position:absolute;left:calc(max(14px,env(safe-area-inset-left)) + 162px);bottom:107px;display:flex;flex-direction:column;gap:7px}
+#aimT button,#walkT button{min-width:92px;font-size:15px;padding:6px 11px}
+#hud.low #crouch,#hud.low #crouchA{background:var(--beer);color:var(--wine)}
+#cross{display:none;position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;border:2px solid var(--foam);box-shadow:0 0 0 1.5px #1f0810aa}
+#acts{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:none;flex-direction:column;gap:8px;align-items:stretch;max-width:46vw}
+#acts button{font-size:18px}#acts .first{background:var(--beer);color:var(--wine);min-height:54px}
+#hud.walk #spin,#hud.walk #power,#hud.walk #elev,#hud.walk #bar,#hud.nog .plate{display:none}#hud.walk #joy,#hud.walk #cross{display:block}#hud.walk #aimT,#hud.walk.nog #markB,#hud.walk.nog #cross{display:none}#hud.walk #walkT{display:flex}#hud.walk #acts{display:flex}
+#hud.nog #top{grid-template-columns:auto;justify-content:end;margin:0;max-width:none}
+#bubble{position:fixed;left:0;top:0;max-width:220px;background:var(--foam);color:var(--wine);font:700 15px/1.3 'Nunito Sans',system-ui;padding:9px 13px;border-radius:16px 16px 16px 4px;opacity:0;pointer-events:none;transition:opacity .15s}
+@media(max-width:560px){#elev{left:calc(max(14px,env(safe-area-inset-left)) + 92px);bottom:100px;height:88px}#aimT{left:calc(max(14px,env(safe-area-inset-left)) + 148px);bottom:100px}#aimT button{font-size:14px;min-width:84px;padding:6px 8px}#tw{top:176px}#mw{top:227px}#acts{max-width:44vw;bottom:176px}#acts button{font-size:16px;padding:8px 10px}#walkT{left:150px}#joy{transform-origin:0 100%}#bar button{width:62px;height:78px;font-size:13px}#bar{gap:5px}#bar svg{height:38px}#spin{bottom:104px;width:78px;height:78px}#power{bottom:104px;height:min(260px,38vh)}.plate{padding:6px 9px 8px}.plate b{font-size:16px}#toast{font-size:17px}}
+</style>
+<style>#lid{position:fixed;inset:0;pointer-events:none;opacity:0;transform:scale(1.35);transition:opacity .22s,transform .28s;background:radial-gradient(ellipse 58% 70% at 54% 50%,#0000 52%,#14050a99 74%,#14050af2 100%)}#lid.shut{opacity:1;transform:none}</style><div id="lid"></div>
+<div id="pip" hidden></div>
+<div id="hud" hidden>
+  <div id="top">
+    <div class="plate"><b></b><div class="dots"></div><div class="gauge"><s></s><i></i></div><div class="state"></div></div>
+    <div id="mid"><button id="menuB">Menu</button><button id="viewB">Top</button></div>
+    <div class="plate"><b></b><div class="dots"></div><div class="gauge"><s></s><i></i></div><div class="state"></div></div>
+  </div>
+  <div id="duel"><div class="fb"><b id="fn0"></b><div id="fh0"></div></div><div class="fb"><b id="fn1"></b><div id="fh1"></div></div>
+    <p>Hold to wind up, let go to strike. Parry right before you get hit.</p>
+    <div id="pad0"><button id="sw0">Swing</button><button id="pa0">Parry</button></div><div id="pad1"><button id="sw1">Swing</button><button id="pa1">Parry</button></div></div>
+  <div id="mini"><div id="mP"><b id="mT"></b><span id="mI"></span></div><div id="mS" role="status"></div><div id="mG" hidden><i></i></div><button id="mB">Go</button><button id="mX">Leave</button></div>
+  <button id="fightB" hidden>5 behind: start a ruckus</button>
+  <div id="tw"><button id="tauntB" aria-label="Taunt">Taunt</button><div id="jeers" hidden></div></div>
+  <div id="mw"><div id="box" hidden><p id="now"></p><div id="tunes"></div><button id="singB">Singer on</button><label for="vol">Volume<input id="vol" type="range" min="0" max="100"></label></div></div>
+  <div id="toast" role="status"></div>
+  <div id="spin" class="grab" role="slider" aria-label="Spin: where the cue tip hits the ball" tabindex="0"><div id="dot"></div></div>
+  <div id="elev" class="grab" role="slider" aria-label="Raise the cue to jump"><span>Jump</span><div id="ek">0°</div></div>
+  <div id="joy" class="grab" aria-label="Walk"><div id="jk"></div></div><div id="walkT"><button id="crouch">Crouch</button><button id="markB">Mark</button><button id="wipeB" hidden>Wipe marks</button></div><div id="aimT"><button id="crouchA">Crouch</button><button id="linesB">Lines on</button></div><div id="cross"></div><div id="acts"></div>
+  <div id="bar"><button id="walkB"><svg viewBox="0 0 38 44"><g fill="#fff3dc"><ellipse cx="12" cy="29" rx="6.5" ry="8"/><circle cx="5" cy="18" r="3"/><circle cx="12" cy="15" r="3.2"/><circle cx="19" cy="18" r="3"/><ellipse cx="28" cy="17" rx="5" ry="6"/><circle cx="22" cy="8" r="2.4"/><circle cx="28" cy="5" r="2.6"/><circle cx="34" cy="8" r="2.4"/></g></svg>Walk</button>
+    <button id="beer"><svg viewBox="0 0 38 44"><path d="M27 17h6q3 0 3 4v8q0 5-6 5h-3" fill="none" stroke="#fff3dc" stroke-width="4"/><path d="M5 14h23l-2 27H7z" fill="#f2a93b"/><path d="M5 14h6l1 27H7z" fill="#ffd077"/><path d="M3 14q-2-7 5-7 2-5 8-3 6-3 8 2 7 0 6 8-3 4-6 1-3 5-7 0-3 4-7 0-4 3-7-1z" fill="#fff3dc"/></svg>Beer</button>
+    <button id="shot"><svg viewBox="0 0 38 44"><path d="M9 16h20l-3 25H12z" fill="#fff3dc55"/><path d="M10 23h18l-2 14H12z" fill="#e2483d"/><path d="M9 16h20l-3 25H12z" fill="none" stroke="#fff3dc" stroke-width="2.5"/></svg>Schnapps</button>
+    <button id="smoke"><svg viewBox="0 0 38 44"><path d="M4 33h20v6H4z" fill="#fff3dc"/><path d="M24 33h7v6h-7z" fill="#d98b45"/><path d="M4 33H1v6h3z" fill="#e2483d"/><path d="M4 28q-5-6 2-10t1-11M12 26q-3-5 2-8" fill="none" stroke="#fff3dcaa" stroke-width="3" stroke-linecap="round"/></svg>Smoke</button>
+    <button id="treat"><svg viewBox="0 0 38 44"><circle cx="19" cy="25" r="15" fill="#f2a93b"/><circle cx="19" cy="25" r="11" fill="none" stroke="#a9651a" stroke-width="2"/><text id="coins" x="19" y="31" text-anchor="middle" font-size="17" font-family="Lilita One" fill="#3a1420">0</text></svg>Buy them 1</button>
+  </div>
+  <div id="power" class="grab" role="slider" aria-label="Shot power: pull down and let go" tabindex="0"><div id="knob">Pull</div></div>
+</div>
+
+<style>
+#menu{position:fixed;inset:0;overflow:auto;display:grid;align-items:center;justify-items:start;padding:24px max(6vw,18px)}
+#card{width:min(410px,100%);background:var(--wine);border-radius:26px;padding:24px 24px 20px;display:grid;gap:10px}
+#card h1{font-size:clamp(38px,9vw,50px);line-height:1;margin:0 0 2px;color:var(--foam)}
+#card p{margin:0 0 4px}
+#card button{background:var(--felt);font-size:19px;min-height:50px}
+#card button.main{background:var(--beer);color:var(--wine)}
+#card button.quiet{background:none;box-shadow:inset 0 0 0 2px #fff3dc44;font-size:17px;min-height:44px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+label{font-weight:700;font-size:14px;display:grid;gap:4px}
+input,select{font:700 16px 'Nunito Sans',system-ui;color:var(--wine);background:var(--foam);border:0;border-radius:12px;min-height:46px;padding:8px 12px;width:100%}
+#net{font-weight:700}
+#code2{font:400 44px/1 'Lilita One',system-ui;letter-spacing:.1em;color:var(--beer)}
+.pickr{align-items:center}.pickr small{display:block;font:700 13px 'Nunito Sans',system-ui;opacity:.8}.pickr b{flex:1;text-align:center;font-size:21px}#card .pickr button{flex:none;width:52px;font-size:28px;line-height:1;padding:0}
+details{font-size:15px}summary{cursor:pointer;font-weight:800;min-height:32px}details ul{margin:4px 0 0;padding-left:18px}
+@media(max-aspect-ratio:1/1){#menu{align-items:end;justify-items:center;padding:16px}#card{padding:18px 20px 16px;gap:8px}#card h1{font-size:34px}}
+</style>
+<div id="menu"><div id="card">
+  <h1>Last round billiards</h1>
+  <section id="home" style="display:grid;gap:10px">
+    <p id="whoL" style="font-weight:800">Who's ridin' into town?</p><div class="row pickr"><button id="prevA" aria-label="Previous animal">‹</button><b id="who"></b><button id="nextA" aria-label="Next animal">›</button></div><div class="row pickr"><button id="prevB" aria-label="Previous bridge">‹</button><b id="style"></b><button id="nextB" aria-label="Next bridge">›</button></div><div class="row pickr"><button id="prevT" aria-label="Previous table">‹</button><b><span id="tab"></span><small id="tabN"></small></b><button id="nextT" aria-label="Next table">›</button></div>
+    <button id="resume" class="main" hidden>Back to the table</button>
+    <button id="vsAI" class="main">Play the regular</button>
+    <button id="vsHot">Two players, one screen</button>
+    <button id="online">Play online</button>
+    <div class="row"><button id="roam" class="quiet">Walk around</button><button id="solo" class="quiet">Practise</button></div>
+    <details><summary>How to play</summary><ul>
+      <li>Drag to aim, or tap a spot. Pull the power knob down and let go. Slide it back up to cancel.</li>
+      <li>The red dot sets where the tip hits: low draws back, high follows, sides grab the rail.</li>
+      <li>Crouch drops you down behind the cue with one eye closed: zoomed in, steadier, no double vision, but dark at the sides. Lines switches the aiming lines off.</li>
+      <li>Pick your bridge hand before the game. For jump shots everyone goes up on their fingertips.</li>
+      <li>While walking, put the small circle on a ball, the cloth or a rail and press Mark, or just tap the spot. The chalk dot stays until the next shot. Mark it again to remove it.</li>
+      <li>Every game draws a house rule: after a foul the white goes on the line, or anywhere on the table. The six tables play differently.</li>
+      <li>Five balls behind? On your turn you may walk up and hit the other player with your cue. Hold Swing and let go to strike, press Parry just before you get hit. A parry stuns them. The winner of the ruckus wins the round.</li>
+      <li>Walk up to anyone in the pub and challenge them: pool, the knife game, darts, arm wrestling or beer sliding. Winning pays two coins. Mess up the knife game and you lose a finger, which makes your aim shakier until Walt staples it back on. Music is picked at the jukebox.</li>
+      <li>Taunt works any time, also while the other one is aiming. They get to do it to you too.</li>
+      <li>Raise the Jump slider to hop over balls. Add side spin and the white curves.</li>
+      <li>Walk gets you up from the table in first person. Look at the shot, crouch to ball height, then shoot from where you stand.</li>
+      <li>If the white drops or flies off, whoever is next has to fetch it and carry it back.</li>
+      <li>One beer loosens you up. The fourth one doesn't. A smoke steadies you for three shots but fogs the room.</li>
+      <li>Each ball you pot earns a coin. Two coins buy your opponent a schnapps.</li>
+      <li>Keys: WASD walk, Shift run, C crouch, Q mark, L lines, T taunt (or 1 to 6), E use, F stand up or shoot, V switch view. In a ruckus: A swing, S parry (second player K and L). At the table W and S raise the cue, Space shoots.</li>
+      <li>Music: nine original songs about losing everything but the truck, played on the FluidR3 GM instruments by Frank Wen (MIT licence).</li></ul></details>
+  </section>
+  <section id="lobby" style="display:grid;gap:10px" hidden>
+    <label for="nick">Your name<input id="nick" maxlength="14" autocomplete="off" placeholder="Player"></label>
+    <button id="host" class="main">Open a table</button>
+    <div class="row"><input id="code" aria-label="Table code" maxlength="4" placeholder="Table code" autocomplete="off" autocapitalize="characters"><button id="join">Join</button></div>
+    <div id="code2" hidden></div>
+    <p id="net" role="status"></p><button id="inside" hidden>Wait inside the bar</button>
+    <button id="back" class="quiet">Back</button>
+  </section>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="room.js"></script><script src="physics.js"></script><script src="scene.js"></script><script src="hands.js"></script><script src="music.js"></script><script src="animals.js"></script><script src="bar.js"></script><script src="ruckus.js"></script><script src="pubgames.js"></script><script src="game.js"></script>
+</body></html>
