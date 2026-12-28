@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Last round billiards</title>
-<meta name="claude:search" content="A cartoon 3D eight-ball pool game in a smoky pub full of battered, floppy outlaw animals with cowboy names. Pick one, walk the bar in first person, shoot with realistic physics, spin and jump shots, and fetch the white ball by hand when it drops. Drinks change how steady the cue is, and a jukebox plays nine original heartbroken bar-rock songs. There is also a knife game, darts, arm wrestling, beer sliding and cue fights. Play the computer, a friend on one device, or friends online with a table code. Also known as: billiards, 8-ball, pub pool, drunk pool game.">
+<meta name="claude:search" content="A cartoon 3D eight-ball pool game in a smoky pub full of battered, floppy outlaw animals with cowboy names. Pick one, walk the bar in first person, shoot with realistic physics, spin and jump shots, and fetch the white ball by hand when it drops. Drinks change how steady the cue is, and a jukebox plays sixteen original heartbroken bar-rock songs. Also a knife game, darts, arm wrestling, blackjack and cue fights. Play the computer, a friend on one device, or friends online with a table code. Also known as: billiards, 8-ball, pub pool, drunk pool game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@500;700;800&display=swap">
 <style>
@@ -60,7 +60,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:
 #mP{position:absolute;left:14px;top:12px;max-width:min(340px,66vw);background:var(--wine);border-radius:16px;padding:10px 16px;font-size:15px}#mP b{display:block;font-size:24px}#mS{position:absolute;left:50%;top:20px;transform:translateX(-50%);font:400 30px/1.1 'Lilita One',system-ui;text-shadow:0 2px 0 #250b14,0 0 9px #250b14;text-align:center;width:max-content;max-width:92vw}
 #mG{position:absolute;left:50%;bottom:122px;transform:translateX(-50%);width:min(340px,80vw);height:18px;border-radius:9px;background:var(--deep);overflow:hidden}#mG[hidden]{display:none}#mG i{display:block;height:100%;background:var(--beer)}
 #mB{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:170px;height:84px;font-size:26px;background:var(--red);touch-action:none}#mX{position:absolute;right:14px;top:12px}
-#mw,#tw{z-index:5}#mw{position:absolute;right:max(12px,env(safe-area-inset-right));top:calc(max(122px,env(safe-area-inset-top) + 116px) + 51px);display:flex;flex-direction:row-reverse;align-items:start;gap:7px}#box{pointer-events:auto;background:var(--deep);border-radius:18px;padding:12px;width:min(330px,70vw)}#now{margin:0 0 8px;font-weight:800}#tunes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}#tunes button{font-size:15px;padding:6px}#tunes [aria-pressed=true]{background:var(--beer);color:var(--wine)}#singB{width:100%;margin-bottom:8px;font-size:15px;padding:6px}#vol{accent-color:var(--beer);background:none;padding:0;min-height:34px}
+#mw,#tw{z-index:5}#mw{position:absolute;right:max(12px,env(safe-area-inset-right));top:calc(max(122px,env(safe-area-inset-top) + 116px) + 51px);display:flex;flex-direction:row-reverse;align-items:start;gap:7px}
 #jeers{display:grid;grid-template-columns:1fr 1fr;gap:6px}#jeers button{font-size:16px}
 #walkT{display:none;position:absolute;left:calc(max(18px,env(safe-area-inset-left)) + 136px);bottom:max(18px,env(safe-area-inset-bottom));flex-direction:column-reverse;gap:7px}
 #markB{background:#2a7fa8}
@@ -91,16 +91,18 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:
 <div id="hud" hidden>
   <div id="purse" aria-label="Your coins"><svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="16" fill="#f2a93b" stroke="#a9651a" stroke-width="3"/><path d="M19 9l3 7 7 .6-5.400 4.700 1.700 7.200-6.300-4-6.300 4 1.700-7.200L9 16.600l7-.6z" fill="#fff0c4"/></svg><b id="purseN">0</b></div>
   <div id="top">
-    <div class="plate"><b></b><div class="dots"></div><div class="gauge"><s></s><i></i></div><div class="state"></div></div>
+    <div class="plate"><b></b><div class="dots"></div><div class="gauge"><s></s><i></i></div><div class="state"></div><img alt="" width="54" height="54"></div>
     <div id="mid"><button id="menuB">Menu</button><button id="viewB">Top</button></div>
-    <div class="plate"><b></b><div class="dots"></div><div class="gauge"><s></s><i></i></div><div class="state"></div></div>
+    <div class="plate"><b></b><div class="dots"></div><div class="gauge"><s></s><i></i></div><div class="state"></div><img alt="" width="54" height="54"></div>
   </div>
   <div id="duel"><div class="fb"><div id="fh0"></div></div><div class="fb"><div id="fh1"></div></div>
     <div id="pad0"><button id="sw0">Swing</button><button id="pa0">Parry</button></div><div id="pad1"><button id="sw1">Swing</button><button id="pa1">Parry</button></div></div>
   <div id="mini"><div id="mP"><b id="mT"></b><span id="mI"></span></div><div id="mS" role="status"></div><div id="mG" hidden><i></i></div><button id="mB">Go</button><button id="mX">Leave</button></div>
   <button id="fightB" hidden>5 behind: start a ruckus</button>
   <div id="tw"><button id="tauntB" aria-label="Taunt">Taunt</button><div id="jeers" hidden></div></div>
-  <div id="mw"><div id="box" hidden><p id="now"></p><div id="tunes"></div><button id="singB">Singer on</button><label for="vol">Volume (keys - and +)<input id="vol" type="range" min="0" max="100"></label></div></div>
+  <div id="mw"><div id="box" role="dialog" aria-label="Jukebox" hidden></div></div>
+  <div id="np" aria-hidden="true"><canvas></canvas><div><small>On the jukebox</small><b></b><span></span></div></div>
+  <div id="won" hidden><img id="wonP" alt=""><div id="wonR"><b id="wonN"></b><p id="wonT"></p><span id="wonC"></span><div class="row"><button id="wonA" class="go">Again</button><button id="wonW">Look around</button><button id="wonM">Menu</button></div></div></div>
   <div id="toast" role="status"></div>
   <div id="spin" class="grab" role="slider" aria-label="Spin: where the cue tip hits the ball" tabindex="0"><div id="dot"></div></div>
   <div id="elev" class="grab" role="slider" aria-label="Raise the cue to jump"><span>Jump</span><div id="ek">0°</div></div>
@@ -131,8 +133,53 @@ input,select{font:700 16px 'Nunito Sans',system-ui;color:var(--wine);background:
 details{font-size:15px}summary{cursor:pointer;font-weight:800;min-height:32px}details ul{margin:4px 0 0;padding-left:18px}
 @media(max-aspect-ratio:1/1){#menu{align-items:end;justify-items:center;padding:16px}#card{padding:18px 20px 16px;gap:8px}#card h1{font-size:34px}}
 </style>
+<style>
+/* one look for everything you can press */
+button{box-shadow:0 3px 0 #14050a99,inset 0 1.5px 0 #fff3dc2e;transition:transform .09s,filter .15s,box-shadow .09s}
+#card button.quiet{box-shadow:inset 0 0 0 2px #fff3dc44}
+@media(hover:hover){button:not(:disabled):hover{filter:brightness(1.13)}#card button.quiet:hover{background:#fff3dc14}}
+button:not(:disabled):active{transform:translateY(3px);box-shadow:0 0 0 #14050a99,inset 0 1.5px 0 #fff3dc1a}
+#fightB:active,#mB:active{transform:translate(-50%,3px)}
+.plate,#purse,#mP,.fb,#toast,#bubble{box-shadow:0 4px 0 #14050a66}
+.plate{position:relative;padding-left:70px;background:linear-gradient(#481a29,var(--wine))}.plate.on{box-shadow:0 0 0 3px var(--beer),0 7px 0 #14050a66}
+.plate img{position:absolute;left:7px;top:50%;width:56px;height:56px;margin-top:-28px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#d98a52,#7a2f33);box-shadow:inset 0 0 0 2px #fff3dc33;object-fit:cover}.plate.on img{box-shadow:0 0 0 2.5px var(--beer)}
+.dots{transform-origin:0 50%}.dots i{box-shadow:inset -2px -2px 3px #0005,inset 2px 2px 2px #fff5}
+#knob,#jk{box-shadow:0 3px 0 #14050a80,inset 0 2px 0 #fff6}
+#pip{border-color:#e8b04a;border-radius:16px}
+/* title */
+#card{background:linear-gradient(#4a1a2a,var(--wine) 34%);box-shadow:0 0 0 3px #e8b04a,0 0 0 8px #250b14,0 18px 40px #0008}
+#card h1{line-height:.92;margin-bottom:6px;text-shadow:0 3px 0 #a3202e,0 6px 0 #14050a}#card h1 span{display:block;color:var(--beer)}#card h1 small{font-size:.76em;display:flex;align-items:center;gap:10px}#card h1 svg{width:.82em;height:.82em;filter:drop-shadow(0 3px 0 #14050a);animation:roll 1.5s cubic-bezier(.2,.8,.3,1) both}@keyframes roll{from{transform:translateX(150px) rotate(560deg)}to{transform:none}}
+#how>div{display:grid;gap:2px;padding-left:12px}#how summary{padding:3px 0}#how li{margin-bottom:5px}#how details[open]>summary,#how[open]>summary{color:var(--beer)}#hud:has(#box:not([hidden])) #toast{opacity:0}
+/* end of a round */
+#won{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:20px;width:min(520px,94vw);background:linear-gradient(#4a1a2a,var(--wine));border-radius:26px;padding:18px 22px;box-shadow:0 0 0 3px #e8b04a,0 0 0 8px #250b14,0 18px 40px #0008;pointer-events:auto;animation:pop .45s cubic-bezier(.3,1.5,.5,1)}@keyframes pop{from{transform:translate(-50%,-40%) scale(.7);opacity:0}}
+#won>img{width:148px;height:148px;flex:none;border-radius:50%;background:radial-gradient(circle at 50% 30%,#f2b05e,#a3402e);box-shadow:0 0 0 4px #e8b04a}#wonR{flex:1}#won b{display:block;font-size:34px;line-height:1.05}#won p{margin:5px 0 8px;font-weight:700}#wonC{display:inline-block;font:400 20px 'Lilita One',system-ui;color:#ffd23f;margin-bottom:12px}#wonC.not{opacity:.6}#wonC:empty{display:none}#won .row{flex-wrap:wrap}#won button{flex:1 1 auto;font-size:16px;background:var(--felt);white-space:nowrap}#won .go{background:var(--beer);color:var(--wine)}
+#hud.done #toast,#hud.done #spin,#hud.done #power,#hud.done #elev,#hud.done #aimT,#hud.done #bar,#hud.done #cross,#hud.done #acts{display:none!important}
+@media(max-width:560px){#won{flex-direction:column;text-align:center;gap:10px;padding:16px}#won>img{width:120px;height:120px}.plate{padding-left:44px}.plate img{left:5px;width:34px;height:34px;margin-top:-17px}.plate b{font-size:14px!important}}
+/* now playing */
+#np{position:absolute;left:max(12px,env(safe-area-inset-left));top:calc(max(12px,env(safe-area-inset-top)) + 156px);display:flex;gap:11px;align-items:center;max-width:min(300px,70vw);background:var(--wine);border-radius:16px;padding:7px 16px 7px 7px;box-shadow:0 4px 0 #14050a66;opacity:0;transform:translateX(-120%);transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .3s}#np.on{opacity:1;transform:none}#np canvas{width:58px;height:58px;border-radius:9px;flex:none}#np small{font-weight:800;font-size:12px;opacity:.75}#np b{display:block;font-size:17px;line-height:1.1}#np span{font-size:13px;font-weight:700;opacity:.85}#hud.nog #np{top:calc(max(12px,env(safe-area-inset-top)) + 58px)}#hud.brawl #np,#hud.mini #np{display:none}
+/* the jukebox */
+#box{pointer-events:auto;position:fixed;inset:0;margin:auto;width:min(580px,96vw);height:max-content;max-height:97dvh;overflow:auto;overscroll-behavior:contain;border-radius:min(250px,44vw) min(250px,44vw) 26px 26px;scrollbar-width:none;animation:rise .35s cubic-bezier(.3,1.3,.5,1);box-shadow:0 0 0 4px #e8b04a,0 0 0 10px #250b14,0 24px 60px #000a}@keyframes rise{from{transform:translateY(40px) scale(.95);opacity:0}}#box::-webkit-scrollbar{display:none}
+.jb{--lv:0;position:relative;padding:34px 44px 18px;background:radial-gradient(ellipse 80% 46% at 50% 24%,#8a2b3f,#0000),linear-gradient(#571a2b,#2d0d18 62%);display:grid;gap:8px;overflow:hidden}
+.jb .arch{position:absolute;inset:11px 11px 0;border:7px solid #ff9a3a;border-bottom:0;border-radius:min(240px,42vw) min(240px,42vw) 0 0;opacity:calc(.5 + var(--lv)*1.1);filter:brightness(calc(.75 + var(--lv)*1.2));box-shadow:0 0 calc(8px + var(--lv)*42px) #ff7a3a,inset 0 0 calc(6px + var(--lv)*30px) #ff7a3a99;pointer-events:none;mask:linear-gradient(#000 86%,#0000)}
+.jb .tube{position:absolute;bottom:14px;top:min(250px,44vw);width:17px;border-radius:9px;background:linear-gradient(#ff5f8a,#ffb43a 48%,#35b8a8);opacity:calc(.6 + var(--lv)*.8);overflow:hidden;box-shadow:inset 0 0 0 2px #fff3dc44}.jb .tl{left:20px}.jb .tr{right:20px}.jb .tube i{position:absolute;bottom:-10px;width:8px;height:8px;border-radius:50%;background:#fffb;animation:bub 4s linear infinite;animation-play-state:paused}#box.live .tube i{animation-play-state:running}@keyframes bub{to{transform:translateY(-420px)}}
+.jb h2{margin:0;text-align:center;font-size:24px;color:#ffd98a;text-shadow:0 2px 0 #14050a}
+.stage{position:relative;height:214px;margin:0 -30px;overflow:hidden}
+#flow{position:absolute;inset:0;perspective:640px;touch-action:pan-y;cursor:pointer}
+.sl{position:absolute;left:50%;top:14px;width:176px;height:176px;margin-left:-88px;transition:transform .42s cubic-bezier(.25,.9,.35,1),opacity .3s;filter:brightness(.55)}.sl.on{filter:none}.sl .cv{position:absolute;inset:0;width:100%;height:100%;border-radius:5px;box-shadow:0 8px 16px #000a}
+.rec{position:absolute;left:7px;top:7px;width:162px;height:162px;border-radius:50%;background:repeating-radial-gradient(circle,#1b1215 0 1.5px,#0d0709 1.5px 3px);display:grid;place-items:center;transition:transform .5s cubic-bezier(.3,1.1,.4,1)}.rec::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#fff0 0 8%,#fff3 13%,#fff0 18% 58%,#fff3 63%,#fff0 68%)}.rec canvas{width:62px;height:62px;border-radius:50%}
+.sl.on .rec{transform:translateX(30px)}.sl.on.spin .rec{transform:translateX(82px)}.sl.spin .rec canvas{animation:turn 1.8s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}
+.sl.on.spin .cv{animation:thump 1s ease-in-out infinite alternate}@keyframes thump{to{transform:scale(1.022) rotate(.5deg)}}
+#arm{position:absolute;left:calc(50% + 176px);top:4px;width:22px;height:22px;border-radius:50%;background:radial-gradient(#fff3dc,#a9a2a0);z-index:30;pointer-events:none;opacity:0;transition:opacity .3s;box-shadow:0 2px 3px #0008}#arm i{position:absolute;left:8px;top:11px;width:6px;height:98px;border-radius:3px;background:linear-gradient(90deg,#fff,#a9a2a0);transform-origin:50% 0;transform:rotate(-12deg);transition:transform .8s .25s ease-in-out}#arm i::after{content:"";position:absolute;left:-4px;bottom:-9px;width:14px;height:18px;border-radius:3px;background:var(--red)}#arm.down{opacity:1}#arm.down i{transform:rotate(18deg)}
+.tag{justify-self:center;background:var(--foam);color:var(--wine);border-radius:9px;padding:5px 20px 6px;text-align:center;min-width:min(290px,100%);box-shadow:inset 0 0 0 2px #e2483d,0 3px 0 #14050a80}.tag b{display:block;font-size:20px;line-height:1.15}.tag span{font-size:13px;font-weight:800;opacity:.8}
+#eq{width:100%;height:42px;border-radius:9px;background:#170508;padding:4px 8px}
+.jr{display:flex;gap:8px;justify-content:center}.jr button{background:#74263a;flex:1}#jL,#jR{flex:0 0 58px;font-size:28px;line-height:1;padding:0}.jr .play{background:var(--beer);color:var(--wine);font-size:21px;min-height:50px}.jr.small button{font-size:15px;padding:5px 6px;min-height:42px;white-space:nowrap}.jr.small [aria-pressed=true]{background:var(--felt)}.jr.small button[data-key]::after{margin-left:5px;min-width:18px;padding:0 4px}.jr .play::after{background:#3a142022;box-shadow:inset 0 0 0 1.5px #3a142066}
+.jb label{grid-template-columns:auto 1fr;align-items:center;gap:12px}#vol{accent-color:var(--beer);background:none;padding:0;min-height:30px}
+#tunes{display:grid;grid-template-columns:1fr 1fr;gap:5px}#tunes button{display:flex;align-items:center;gap:8px;text-align:left;background:var(--foam);color:var(--wine);border-radius:7px;min-height:44px;padding:3px 8px;box-shadow:inset 0 0 0 1.5px #c9a86a}#tunes i{font:400 14px 'Lilita One',system-ui;background:var(--red);color:#fff;border-radius:5px;padding:2px 5px;flex:none}#tunes b{display:block;font-size:14px;line-height:1.1}#tunes small{font:700 12px/1.2 'Nunito Sans',system-ui;opacity:.8}#tunes .at{box-shadow:inset 0 0 0 2.5px var(--red)}#tunes [aria-pressed=true]{background:#ffd23f}
+@media(max-width:560px){.jb{padding:26px 34px 14px}.jb .tl{left:12px}.jb .tr{right:12px}.jb .tube{width:12px}.jb h2{font-size:18px}.stage{height:176px}.sl{width:144px;height:144px;margin-left:-72px}.rec{width:130px;height:130px}.sl.on.spin .rec{transform:translateX(62px)}#arm{left:calc(50% + 124px)}#arm i{height:78px}.jr.small{flex-wrap:wrap}.jr.small button{flex:1 1 40%}}
+@media(max-height:760px) and (min-width:561px){.stage{height:186px}.sl{top:4px}#eq{height:30px}.jb{padding-top:26px;gap:6px}}
+</style>
 <div id="menu"><div id="card">
-  <h1>Last round billiards</h1>
+  <h1 aria-label="Last round billiards"><span>Last round</span><small>billiards<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#17100f"/><circle cx="20" cy="20" r="10" fill="#fff3dc"/><text x="20" y="25.5" text-anchor="middle" font-size="16" font-family="Lilita One" fill="#17100f">8</text><ellipse cx="13" cy="8.5" rx="6" ry="3" fill="#fff6" transform="rotate(-28 13 8.5)"/></svg></small></h1>
   <section id="home" style="display:grid;gap:10px">
     <p id="whoL" style="font-weight:800">Who's ridin' into town?</p><div class="row pickr"><button id="prevA" aria-label="Previous animal">‹</button><b id="who"></b><button id="nextA" aria-label="Next animal">›</button></div><div class="row pickr"><button id="prevB" aria-label="Previous bridge">‹</button><b id="style"></b><button id="nextB" aria-label="Next bridge">›</button></div><div class="row pickr"><button id="prevT" aria-label="Previous table">‹</button><b><span id="tab"></span><small id="tabN"></small></b><button id="nextT" aria-label="Next table">›</button></div>
     <button id="resume" class="main" hidden>Back to the table</button>
@@ -142,31 +189,32 @@ details{font-size:15px}summary{cursor:pointer;font-weight:800;min-height:32px}de
     <div class="row"><button id="roam" class="quiet">Walk around</button><button id="solo" class="quiet">Practise</button></div>
     <button id="ctrlB" class="quiet">Keys and mouse</button>
     <p id="arrows">Arrow keys and Enter</p>
-    <details><summary>How to play</summary><ul>
+    <details id="how"><summary>How to play</summary><div><details><summary>At the table</summary><ul>
       <li>With a mouse: click once and the camera follows it. At the table that is your aim; hold the left button, pull back and let go to shoot, push forward again to cancel. When you may place the white, you see the table from above: move the mouse, then click to set it down. Right-click picks it up again. Esc or Tab frees the mouse.</li>
       <li>With a finger: drag to aim, or tap a spot. Pull the power knob down and let go.</li>
       <li>The red dot sets where the tip hits: low draws back, high follows, sides grab the rail.</li>
       <li>Crouch drops you down behind the cue with one eye closed: zoomed in, steadier, no double vision, but dark at the sides. Lines switches the aiming lines off.</li>
+      <li>Raise the Jump slider to hop over balls. Add side spin and the white curves.</li>
       <li>Pick your bridge hand before the game. For jump shots everyone goes up on their fingertips.</li>
-      <li>While walking, put the small circle on a ball, the cloth or a rail and press Mark, or just tap the spot. The chalk dot stays until the next shot. Mark it again to remove it.</li>
       <li>Every game draws a house rule: after a foul the white goes on the line, or anywhere on the table. The six tables play differently.</li>
+      <li>If the white drops or flies off, whoever is next has to fetch it and carry it back.</li>
+      <li>Walk gets you up from the table in first person. Look at the shot, crouch to ball height, then shoot from where you stand.</li>
+      <li>While walking, put the small circle on a ball, the cloth or a rail and press Mark, or just tap the spot. The chalk dot stays until the next shot. Mark it again to remove it.</li>
+      <li>Don't take forever. After 20 seconds of aiming the pub grumbles, after 30 things fly, after 45 Walt counts down from five and gives you a shove, and your cue goes off. Practise has no clock.</li></ul></details><details><summary>Drinks and smokes</summary><ul>
+      <li>One beer loosens you up. The fourth one doesn't. A smoke steadies you for three shots but fogs the room. It also burns down while you aim: after about half a minute, depending on the brand, it reaches your lips and stings, which knocks your aim off and costs you the steady hands.</li>
+      <li>Stay dry for three shots and you get the shakes: trembling cue, short aiming line, grey world. They come in waves, so shoot in a quiet moment, light one, or have a drink.</li>
+      <li>The drink wears off with time, faster the more you had.</li></ul></details><details><summary>Fights and flying things</summary><ul>
       <li>Swing your cue at anyone in the pub and they will fight back: click on them, right-click, or press R. In a fight, point left, right or up to choose the side. Click to strike, hold longer for a heavy blow, and hold the right button to guard that side. Raise your guard just before the hit lands and you stun them. On a phone, swipe to strike and hold a finger still to guard.</li>
       <li>Five balls behind on your turn? Hit your opponent. Whoever wins that fight wins the round. Any other time it is just a fight.</li>
       <li>Press Z while walking to pull something out of your coat, or to pick up what lies at your feet. Hold the left button (or Z) and let go to throw it, right-click for something else. Hit someone and they may throw something back; the third time they come for you. A hit player's cue wobbles for a few seconds. Thrown things never move the balls.</li>
-      <li>Walk up to anyone in the pub and challenge them: pool, the knife game, darts, arm wrestling or beer sliding. Winning pays four coins. Mess up the knife game and you lose a finger, which makes your aim shakier until Walt staples it back on. Music is picked at the jukebox.</li>
-      <li>Taunt works any time, also while the other one is aiming. They get to do it to you too.</li>
-      <li>Raise the Jump slider to hop over balls. Add side spin and the white curves.</li>
-      <li>Walk gets you up from the table in first person. Look at the shot, crouch to ball height, then shoot from where you stand.</li>
-      <li>If the white drops or flies off, whoever is next has to fetch it and carry it back.</li>
-      <li>One beer loosens you up. The fourth one doesn't. A smoke steadies you for three shots but fogs the room. It also burns down while you aim: after about half a minute, depending on the brand, it reaches your lips and stings, which knocks your aim off and costs you the steady hands.</li>
-      <li>Stay dry for three shots and you get the shakes: trembling cue, short aiming line, grey world. They come in waves, so shoot in a quiet moment, light one, or have a drink.</li>
+      <li>Taunt works any time, also while the other one is aiming. They get to do it to you too.</li></ul></details><details><summary>Coins and pub games</summary><ul>
       <li>Coins are yours to keep, also between games. A potted ball earns 1, a won round 10, a pub game 4, a won fist fight in the pub 2. Two coins buy your opponent a schnapps.</li>
+      <li>Walk up to anyone in the pub and challenge them: pool, the knife game, darts, arm wrestling or beer sliding. Winning pays four coins. Mess up the knife game and you lose a finger, which makes your aim shakier until Walt staples it back on. Music is picked at the jukebox.</li>
       <li>The slot machine on the right wall takes 1 or 5 coins. Three trucks pay a hundred times your bet. The cigarette machine on the left wall sells three brands: Long Rider burns slowly, Loose Cannon is cheap but sometimes goes bang.</li>
-      <li>The robot at the front wall deals blackjack for up to four. Friends at your online table can sit down too, even a third and a fourth who only watch the pool. Alone, two guests keep you company. Bets are 1, 5, 10 or 25 coins, blackjack pays 3 to 2, the dealer stands on 17, and you can double and split once.</li>
-      <li>The drink wears off with time, faster the more you had.</li>
-      <li>Don't take forever. After 20 seconds of aiming the pub grumbles, after 30 things fly, after 45 Walt counts down from five and gives you a shove, and your cue goes off. Practise has no clock.</li>
-      <li>Every button shows its key. Change any of them, and the mouse speed, under Keys and mouse in the menu; the keys named here are the standard ones. - and + change the mouse speed while you play. Without a button: WASD walks, Shift runs, F stands up or goes back to shoot, IJKL moves the spin and U centres it, W and S raise and lower the cue, arrows aim (with Shift very finely), Space shoots. In a fight: WASD steps, arrows pick the side, Space strikes, Shift guards.</li>
-      <li>Music: nine original songs about losing everything but the truck, played on the FluidR3 GM instruments by Frank Wen (MIT licence).</li></ul></details>
+      <li>The robot at the front wall deals blackjack for up to four. Friends at your online table can sit down too, even a third and a fourth who only watch the pool. Alone, two guests keep you company. Bets are 1, 5, 10 or 25 coins, blackjack pays 3 to 2, the dealer stands on 17, and you can double and split once.</li></ul></details><details><summary>Keys</summary><ul>
+      <li>Every button shows its key. Change any of them, and the mouse speed, under Keys and mouse in the menu; the keys named here are the standard ones. - and + change the mouse speed while you play. Without a button: WASD walks, Shift runs, F stands up or goes back to shoot, IJKL moves the spin and U centres it, W and S raise and lower the cue, arrows aim (with Shift very finely), Space shoots. In a fight: WASD steps, arrows pick the side, Space strikes, Shift guards.</li></ul></details><details><summary>Jukebox</summary><ul>
+      <li>Stand in front of it and choose the music. Flip through the sleeves with the arrow keys or a swipe, Enter plays. N shuffles, P stops, I sends the singer home, - and + set the volume.</li>
+      <li>Sixteen original songs about losing everything but the truck, played on the FluidR3 GM instruments by Frank Wen (MIT licence).</li></ul></details></div></details>
   </section>
   <section id="ctrl" style="display:grid;gap:12px" hidden>
     <label for="s_look"><span>Mouse speed when looking around <b id="v_look"></b></span><input id="s_look" type="range" min="20" max="300" step="5"></label>
@@ -185,5 +233,5 @@ details{font-size:15px}summary{cursor:pointer;font-weight:800;min-height:32px}de
   </section>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-<script src="room.js"></script><script src="physics.js"></script><script src="scene.js"></script><script src="hands.js"></script><script src="music.js"></script><script src="animals.js"></script><script src="toss.js"></script><script src="blackjack.js"></script><script src="bar.js"></script><script src="ruckus.js"></script><script src="machines.js"></script><script src="pubgames.js"></script><script src="game.js"></script>
+<script src="room.js"></script><script src="physics.js"></script><script src="scene.js"></script><script src="hands.js"></script><script src="music.js"></script><script src="animals.js"></script><script src="toss.js"></script><script src="blackjack.js"></script><script src="bar.js"></script><script src="covers.js"></script><script src="jukebox.js"></script><script src="decor.js"></script><script src="ruckus.js"></script><script src="machines.js"></script><script src="pubgames.js"></script><script src="game.js"></script>
 </body></html>

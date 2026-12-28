@@ -187,7 +187,7 @@ window.View = {
     cue.scale.set(o.low ? 0.62 : 1, o.low ? 0.62 : 1, 1); cue.position.copy(v3(x - dx * back + dy * a * R, y - dy * back - dx * a * R, h)); cue.lookAt(cue.position.clone().add(v3(-dx * ec, -dy * ec, el)));
     if (len <= 0) return; if (o.land) { ghost.visible = true; ghost.position.copy(v3(o.land.x, o.land.y, 0.0024)); ghost.scale.setScalar(1.25); return; } ghost.scale.setScalar(1); const g = o.guide, l1 = Math.min(g.d, len); setLine(lines[0], x + dx * R, y + dy * R, x + dx * l1, y + dy * l1);
     if (g.d <= len) { ghost.visible = true; ghost.position.copy(v3(g.x, g.y, 0.0024)); const r = Math.min(0.32, len - g.d) ; if (g.ox !== undefined) { setLine(lines[1], g.bx + g.ox * R, g.by + g.oy * R, g.bx + g.ox * (R + r * g.cos), g.by + g.oy * (R + r * g.cos)); setLine(lines[2], g.x, g.y, g.x + g.tx * r * 0.7 * g.sin, g.y + g.ty * r * 0.7 * g.sin); } } },
-  lamp(v) { lamp.intensity = 2.3 * v; },
+  ren, glow: 1, lamp(v) { lamp.intensity = 2.3 * v; this.glow = v; },
   rush(v, wait) { rushV = v; rushW = wait; },
   drink() { mugLevel = 1; mugGoal = 0; setTimeout(() => mugGoal = 1, 2600); },
   puff() { cig.visible = true; for (let i = 0; i < 9; i++) setTimeout(() => spawn(true), i * 130); },

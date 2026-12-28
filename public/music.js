@@ -1,4 +1,4 @@
-// The jukebox: nine original songs for men who just signed the papers. Wounded post-grunge with western dust on it.
+// The jukebox: sixteen original songs for men who just signed the papers. Wounded post-grunge with western dust on it.
 // Real recorded instruments (FluidR3 GM soundfont by Frank Wen, MIT; from github.com/gleitz/midi-js-soundfonts and the
 // npm package soundfont-for-samplers). Electric guitars run through an amp model here, and the singer is a formant synth.
 {
@@ -46,9 +46,30 @@ const SONGS = [
 { id: 'judge', genre: 'Outlaw courtroom', name: 'The Judge Said No', bpm: 76, key: [11, 1], hook: 'fiddle',
   V: ['Bm|G|D|A|Bm|G|F#|F#', 'B3/2 D4/1 C#4/1 B3/2 F#3/2|G3/3 A3/1 B3/4|A3/2 F#3/2 D4/3 C#4/1|E3/2 A3/2 C#4/4|B3/2 D4/1 E4/1 F#4/2 D4/2|D4/3 B3/1 G3/4|F#3/2 A#3/2 C#4/2 E4/2|C#4/3 A#3/1 F#3/4'],
   C: ['G|D|A|Bm|G|D|F#|Bm', 'B3/2 D4/2 G4/3 F#4/1|F#4/3 D4/1 A3/4|C#4/2 E4/2 A4/2 E4/2|F#4/3 E4/1 D4/4|G4/3 F#4/1 D4/2 B3/2|A3/2 D4/2 F#4/4|E4/2 C#4/2 A#3/2 C#4/2|B3/6 r/2'], B: ['Bm|A|G|F#|Bm|A|G|F#'], rhythm: RING, verse: { a: 'arp', bj: 1, b: 'root', d: 'rim' }, pre: 'fiddle', solo: 'fiddle' },
+{ id: 'alimony', genre: 'Wallet blues', name: 'Alimony Shuffle', bpm: 84, sw: .64, key: [9, 1], hook: 'harm',
+  V: ['A7|D7|A7|A7|D7|D7|A7|E7', 'r/1 E3/1 G3/1 A3/2 C#4/1 A3/2|C4/2 A3/1 F#3/2 r/3|r/1 E3/1 G3/1 A3/2 C#4/1 E4/2|A3/5 r/3|D4/2 D4/1 C4/1 A3/2 F#3/2|A3/3 C4/1 D4/2 r/2|E4/2 C#4/1 A3/1 G3/2 E3/2|G#3/3 B3/1 D4/2 r/2'],
+  C: ['D|A|E|F#m|D|A|E|E', 'F#4/3 E4/1 D4/2 F#4/2|E4/3 C#4/1 A3/4|B3/2 E4/2 G#4/2 E4/2|F#4/3 E4/1 C#4/4|D4/2 F#4/2 A4/3 F#4/1|E4/3 C#4/1 E4/4|G#4/2 F#4/1 E4/1 B3/2 G#3/2|E4/6 r/2'], B: ['A7|A7|D7|D7|A7|A7|E7|E7'], rhythm: PUSH, verse: { g: 1, b: 'root', d: 'half' }, pre: 'organ' },
+{ id: 'ashtray', genre: 'Barstool waltz', name: 'Ring in the Ashtray', bpm: 168, bt: 6, key: [7, 0], hook: 'fiddle',
+  V: ['G|G|C|G|Em|Am|D|D', 'B3/1 D4/1 G4/1 D4/2 B3/1|D4/3 B3/2 r/1|C4/1 E4/1 G4/1 E4/2 C4/1|B3/4 r/2|G3/1 B3/1 E4/1 E4/2 D4/1|C4/2 B3/1 A3/2 E3/1|F#3/1 A3/1 D4/1 D4/2 A3/1|A3/4 r/2'],
+  C: ['C|G|D|Em|C|G|D|G', 'E4/2 G4/1 E4/2 C4/1|D4/2 B3/1 G3/2 B3/1|A3/1 D4/1 F#4/1 F#4/2 E4/1|E4/2 D4/1 B3/3|E4/2 G4/1 G4/2 E4/1|D4/2 E4/1 D4/2 B3/1|A3/1 D4/1 F#4/1 A4/2 F#4/1|G4/4 r/2'], B: ['Em|C|G|D|Em|C|D|D'], rhythm: [[0, 2.9], [3, 2.9]], verse: { a: 'strum', b: 'root', d: 'rim' }, pre: 'fiddle', solo: 'harm', acoustic: 1 },
+{ id: 'sunday', genre: 'Driveway hymn', name: 'Sunday Drop-Off', bpm: 78, key: [0, 0], hook: 'cello',
+  V: ['C|G|Am|F|C|G|F|G', 'E3/2 G3/2 C4/3 B3/1|B3/2 A3/1 G3/1 D3/4|r/2 C4/1 E4/1 E4/2 C4/2|C4/3 A3/1 F3/4|G3/2 C4/2 E4/2 D4/1 C4/1|D4/3 B3/1 G3/4|A3/2 C4/2 F4/2 E4/1 C4/1|D4/6 r/2'],
+  C: ['F|C|G|Am|F|C|G|G', 'A4/3 G4/1 F4/2 C4/2|G4/3 E4/1 C4/4|D4/2 G4/2 B4/2 A4/1 G4/1|A4/3 E4/1 C4/4|F4/2 A4/2 A4/3 G4/1|E4/2 G4/2 E4/2 C4/2|D4/3 E4/1 D4/2 B3/2|G4/6 r/2'], B: ['Am|F|C|G|Am|F|Dm|G'], rhythm: HOLD, verse: { a: 'arp', b: 'root' }, pre: 'strings', acoustic: 1 },
+{ id: 'mustache', genre: 'Spooky showdown', name: 'Ghost of a Mustache', bpm: 108, key: [9, 1], hook: 'whistle', bell: 1,
+  V: ['Am|Am|G|Am|F|G|E|E', 'A3/3 C4/1 E4/2 D4/1 C4/1|A3/6 r/2|B3/3 D4/1 G4/2 D4/2|C4/2 B3/1 A3/5|A3/2 C4/2 F4/3 E4/1|D4/3 B3/1 G3/4|E4/3 D4/1 B3/2 G#3/2|E3/4 G#3/2 B3/2'],
+  C: ['Am|G|F|C|Dm|Am|E|Am', 'E4/2 A4/2 A4/3 G4/1|G4/2 D4/2 B3/4|F4/2 A4/2 F4/2 C4/2|E4/3 D4/1 C4/4|D4/2 F4/2 A4/3 F4/1|E4/3 C4/1 A3/4|B3/2 E4/2 G#4/3 F#4/1|E4/2 C4/1 A3/5'], B: ['Am|G|F|E|Am|G|F|E'], rhythm: [[0, .45], [.5, .2], [.75, .2], [1, .45], [1.5, .2], [1.75, .2], [2, .45], [2.5, .2], [2.75, .2], [3, .45], [3.5, .45]], verse: { g: 1, trem: 1, b: 'root', d: 'tom' }, pre: 'choir', solo: 'whistle' },
+{ id: 'mower', genre: 'Angry yard work', name: 'Lawnmower at Dawn', bpm: 156, key: [2, 0], hook: 'gl', form: ['I', 'V', 'C', 'V', 'C', 'B', 'C', 'C', 'O'],
+  V: ['D|D|G|G|Bm|A|G|A', 'F#3/2 A3/2 D4/2 C#4/1 D4/1|A3/6 r/2|B3/2 D4/2 G4/2 D4/2|D4/6 r/2|D4/2 D4/1 C#4/1 B3/2 F#3/2|A3/2 C#4/2 E4/4|D4/2 B3/2 G3/2 B3/2|A3/4 C#4/2 E4/2'],
+  C: ['G|D|A|Bm|G|D|A|D', 'B3/2 D4/2 G4/3 F#4/1|F#4/4 D4/2 A3/2|C#4/2 E4/2 A4/3 G4/1|F#4/4 D4/4|G4/2 G4/2 D4/2 B3/2|A3/2 D4/2 F#4/4|E4/2 E4/2 C#4/2 E4/2|D4/6 r/2'], B: ['Bm|G|D|A|Bm|G|A|A'], rhythm: DRIVE, verse: { cg: 1, b: 'eight', d: 'drive' }, pre: 'organ' },
+{ id: 'tattoo', genre: 'Tattoo regret', name: 'Her Name Is on My Arm', bpm: 90, key: [4, 1], hook: 'gl', riff: 'E2/1 r/1 E2/1 G2/1 r/1 A2/1 G2/1 E2/1|E2/1 r/1 E2/1 G2/1 Bb2/1 A2/1 G2/2',
+  V: ['E5|E5|E5|E5|E5|E5|E5|E5', 'E3/2 G3/1 A3/1 B3/2 A3/2|G3/3 E3/1 r/4|E3/1 G3/1 A3/1 B3/2 D4/1 B3/2|A3/2 G3/2 E3/4|B3/2 B3/1 D4/1 E4/2 D4/2|B3/3 A3/1 G3/2 r/2|A3/1 B3/1 D4/2 B3/1 A3/1 G3/2|E3/6 r/2'],
+  C: ['C|G|D|Em|C|G|D|D', 'E4/3 E4/1 D4/2 C4/2|D4/2 B3/2 G3/4|F#4/2 D4/2 A3/2 D4/2|E4/3 D4/1 B3/4|G4/3 E4/1 C4/2 E4/2|D4/3 B3/1 D4/4|F#4/2 F#4/1 G4/1 A4/2 F#4/2|D4/6 r/2'], B: ['Em|Em|C|C|G|G|D|D'], rhythm: PUSH, verse: { rf: 1, d: 'tom' }, pre: 'choir' },
+{ id: 'lastcall', genre: 'Closing-time singalong', name: 'Last Call for Dale', bpm: 104, sw: .6, key: [5, 0], hook: 'harm',
+  V: ['F|C|Bb|F|Dm|Bb|C|C', 'A3/2 C4/1 D4/1 C4/2 A3/2|G3/3 A3/1 G3/4|Bb3/2 D4/1 F4/1 D4/2 Bb3/2|A3/4 C4/2 r/2|D4/2 F4/1 E4/1 D4/2 A3/2|Bb3/3 A3/1 F3/4|G3/2 C4/2 E4/2 D4/2|C4/6 r/2'],
+  C: ['Bb|F|C|F|Bb|F|C|F', 'D4/2 F4/2 F4/3 D4/1|C4/2 F4/2 A4/4|G4/2 E4/2 C4/2 E4/2|F4/3 C4/1 A3/4|D4/2 F4/2 Bb4/3 A4/1|A4/2 F4/2 C4/2 F4/2|E4/2 G4/2 E4/2 C4/2|F4/6 r/2'], B: ['Dm|Bb|F|C|Dm|Bb|C|C'], rhythm: [[0, .9], [1, .9], [2, .9], [3, .9]], verse: { k: 1, bj: 1, b: 'root', d: 'stomp' }, pre: 'organ', keys: 1, solo: 'fiddle' },
 ];
 const FORM = ['I', 'V', 'V', 'C', 'V', 'C', 'B', 'C', 'C', 'O'];
-for (const s of SONGS) { s.bt ??= 4; s.sw ??= .5; s.riffT = tune(s.riff); s.P = {}; for (const k of 'VCB') s.P[k] = { ch: chords(s[k][0]), mel: tune(s[k][1]) }; s.P.I = { ch: s.P.V.ch.slice(0, 4), mel: s.P.C.mel.slice(0, 4), hc: s.P.C.ch.slice(0, 4) }; s.P.O = { ch: [...s.P.C.ch.slice(0, 3), [{ r: s.key[0], t: s.key[1] ? KIND.m : KIND[''] }]] }; if (s.hook) s.P.I.ch = s.P.I.hc; let v = 0, c = 0; s.order = FORM.flatMap((k, j) => { const pass = k === 'V' ? v++ : k === 'C' ? c++ : 0; return s.P[k].ch.map((_, i) => ({ k, i, pass, last: i === s.P[k].ch.length - 1, nk: FORM[(j + 1) % FORM.length] })); }); }
+for (const s of SONGS) { s.bt ??= 4; s.sw ??= .5; s.riffT = tune(s.riff); s.P = {}; for (const k of 'VCB') s.P[k] = { ch: chords(s[k][0]), mel: tune(s[k][1]) }; s.P.I = { ch: s.P.V.ch.slice(0, 4), mel: s.P.C.mel.slice(0, 4), hc: s.P.C.ch.slice(0, 4) }; s.P.O = { ch: [...s.P.C.ch.slice(0, 3), [{ r: s.key[0], t: s.key[1] ? KIND.m : KIND[''] }]] }; if (s.hook) s.P.I.ch = s.P.I.hc; let v = 0, c = 0; s.order = (s.form || FORM).flatMap((k, j, FORM) => { const pass = k === 'V' ? v++ : k === 'C' ? c++ : 0; return s.P[k].ch.map((_, i) => ({ k, i, pass, last: i === s.P[k].ch.length - 1, nk: FORM[(j + 1) % FORM.length] })); }); }
 
 // one bar of the whole band
 function band(S, c) { const { on, kit, i, sec, pass } = c, bt = S.bt, six = bt === 6, ch = c.ch, big = sec === 'C' || sec === 'B', v = S.verse, eighth = six ? 1 : .5, full = shape(ch), root = near(ch.r, 28), build = sec === 'V' && pass === 1 && i > 3;
