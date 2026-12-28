@@ -5,8 +5,12 @@ const open = (name, key) => new Promise((ok, no) => {
   const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/room?room=${encodeURIComponent(name)}&key=${key}`);
   ws.onopen = () => ok(ws); ws.onerror = () => no(new Error('no connection'));
 });
+// the key that holds your seat is a secret only this tab knows. The others see a public id the server hands out.
+// It is kept with the cid it was made for: a copied tab gets a new cid from the game, and so a new key of its own
+const secret = () => { let cid = ''; try { cid = sessionStorage.getItem('cid') || ''; const s = JSON.parse(sessionStorage.getItem('seat')); if (s && s.cid === cid && /^[a-z0-9]{24}$/.test(s.key)) return s.key; } catch {}
+  const key = Array.from(crypto.getRandomValues(new Uint8Array(24)), b => (b % 36).toString(36)).join(''); try { sessionStorage.setItem('seat', JSON.stringify({ cid, key })); } catch {} return key; };
 async function join(name) {
-  const key = sessionStorage.getItem('cid') || Math.random().toString(36).slice(2, 12);
+  const key = secret();
   const peers = new Map(); let mine = {}, cb = null, lost = null, done = false, ws;
   const emit = (left = []) => cb?.({ peers: [...peers].map(([id, presence]) => ({ id, presence, sameTab: false })), left });
   const attach = s => { ws = s;
