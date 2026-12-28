@@ -15,7 +15,7 @@ const add = (geo, mat, x = 0, h = 0, z = 0, parent = scene, cast = true) => {
 const box = (w, h, d, c, x, y, z, p, cast) => add(new T.BoxGeometry(w, h, d), typeof c === 'string' ? toon(c) : c, x, y, z, p, cast);
 const cyl = (a, b, h, c, x, y, z, p, n = 20) => add(new T.CylinderGeometry(a, b, h, n), typeof c === 'string' ? toon(c) : c, x, y, z, p);
 
-scene.add(new T.HemisphereLight('#ffe2bd', '#7a3a4c', 0.5));
+const hemi = new T.HemisphereLight('#ffe2bd', '#7a3a4c', 0.5); scene.add(hemi);
 const lamp = new T.SpotLight('#ffe9c4', 2.3, 9, 1.15, 0.5, 0.6); lamp.position.set(0.15, 2.3, 0.1);
 lamp.castShadow = true; lamp.shadow.mapSize.set(2048, 2048); lamp.shadow.camera.near = 0.8; lamp.shadow.camera.far = 4; lamp.shadow.bias = -0.0004; lamp.shadow.radius = 3;
 scene.add(lamp, lamp.target);
@@ -187,7 +187,9 @@ window.View = {
     cue.scale.set(o.low ? 0.62 : 1, o.low ? 0.62 : 1, 1); cue.position.copy(v3(x - dx * back + dy * a * R, y - dy * back - dx * a * R, h)); cue.lookAt(cue.position.clone().add(v3(-dx * ec, -dy * ec, el)));
     if (len <= 0) return; if (o.land) { ghost.visible = true; ghost.position.copy(v3(o.land.x, o.land.y, 0.0024)); ghost.scale.setScalar(1.25); return; } ghost.scale.setScalar(1); const g = o.guide, l1 = Math.min(g.d, len); setLine(lines[0], x + dx * R, y + dy * R, x + dx * l1, y + dy * l1);
     if (g.d <= len) { ghost.visible = true; ghost.position.copy(v3(g.x, g.y, 0.0024)); const r = Math.min(0.32, len - g.d) ; if (g.ox !== undefined) { setLine(lines[1], g.bx + g.ox * R, g.by + g.oy * R, g.bx + g.ox * (R + r * g.cos), g.by + g.oy * (R + r * g.cos)); setLine(lines[2], g.x, g.y, g.x + g.tx * r * 0.7 * g.sin, g.y + g.ty * r * 0.7 * g.sin); } } },
-  ren, glow: 1, lamp(v) { lamp.intensity = 2.3 * v; this.glow = v; },
+  ren, glow: 1, moodK: 1, lamp(v) { v *= this.moodK; lamp.intensity = 2.3 * v; this.glow = v; },
+  // the light of the whole pub: hemisphere, lamp, and a colour that washes over it
+  mood(h, l, col, k) { hemi.intensity = .5 * h; this.moodK = l; const c = new T.Color(col || '#ffffff'); warm.color.set('#ff9a4a').lerp(c, k); warm.intensity = 2.2 * h * (1 + k); lamp.color.set('#ffe9c4').lerp(c, k * .6); },
   rush(v, wait) { rushV = v; rushW = wait; },
   drink() { mugLevel = 1; mugGoal = 0; setTimeout(() => mugGoal = 1, 2600); },
   puff() { cig.visible = true; for (let i = 0; i < 9; i++) setTimeout(() => spawn(true), i * 130); },
