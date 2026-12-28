@@ -34,6 +34,8 @@ class Noodle { // a soft tube bent along a curve, rebuilt every frame
 
 const starM = new T.MeshBasicMaterial({ color: '#ffd23e' }), put2 = par => { const g = new T.Group(); for (let i = 0; i < 2; i++) { const m = new T.Mesh(CONE, starM); m.scale.set(.034, .05, .02); m.position.y = i ? -.012 : .012; m.rotation.x = i ? Math.PI : 0; g.add(m); } par.add(g); return g; };
 // where the cue is held (B) and which way it points (D) in a fight
+const HR = { wind: [[-.36, .98, .02], [-.82, .42, -.42]], swing: [[.12, .9, .34], [.84, -.12, .53]], parry: [[-.3, .66, .38], [.08, .98, .14]] }, HT = { wind: [[-.06, 1.12, 0], [-.08, .62, -.78]], swing: [[.02, .98, .2], [.04, -.42, .9]], parry: [[-.32, 1.14, .36], [.98, .1, .08]] };
+const holdOf = d => { if (!d.side || d.flat) return HOLD[d.a] || HOLD.idle; const a = d.a === 'recover' ? 'swing' : d.a, h = (d.side === 't' ? HT : HR)[a]; if (!h) return HOLD[d.a] || HOLD.idle; const m = d.side === 'l' ? -1 : 1; return h.map(v => [v[0] * m, v[1], v[2]]); }; // seen from the fighter: -x is their right hand
 const HOLD = { idle: [[-.13, .72, .28], [.22, .92, .3]], recover: [[.12, .78, .4], [.55, -.1, .8]], wind: [[-.3, 1.02, -.04], [-.4, .62, -.68]], swing: [[.06, .9, .42], [.2, .02, .98]], parry: [[-.26, 1.0, .36], [.98, .2, .05]], stun: [[-.25, .55, .2], [-.6, -.62, .3]], hurt: [[-.25, .6, .15], [-.5, .5, -.3]], ko: [[-.3, .7, .1], [-.7, .6, 0]] };
 const TAUNT = { dance: 1, laugh: 1, clap: 1, chicken: 1, wiggle: 1, yawn: 1 };
 class Animal {
@@ -147,14 +149,14 @@ class Animal {
       if (o.wipe && i === 0) g.set(.1 + Math.sin(t * 5) * .16, sh.y - .06, .42 + Math.cos(t * 5) * .04);
       if (o.mug && i === 0) g.set(.2, sh.y - .08, .3);
       if (pose === 'drink' && i === 0) { g.set(.05, sh.y + .2, .33).applyAxisAngle(V(0, 1, 0), H.rotation.y); } if (pose === 'cheer') g.set(sd * .32, sh.y + .5, .05 + Math.sin(t * 14 + i) * .08); if (pose === 'wave' && i === 0) g.set(.36 + Math.sin(t * 9) * .09, sh.y + .42, .1); if (pose === 'sad') g.set(sd * .16, sh.y - .38, .16);
-      if (pose === 'talk') g.set(sd * .28, sh.y - .06 + Math.sin(t * 7 + i * 2) * .08, .24);
+      if (pose === 'throw' && i) { const u = 1 - this.poseT / .7; g.set(-.26, sh.y + (u < .5 ? .36 : .12), u < .5 ? -.2 : .52); stiff = 320; damp = 18; } if (pose === 'talk') g.set(sd * .28, sh.y - .06 + Math.sin(t * 7 + i * 2) * .08, .24);
       if (tn === 'dance') g.set(sd * (.3 + .06 * Math.sin(t * 6.4)), sh.y + .28 * Math.sin(t * 6.4 + i * 3.14), .16);
       if (tn === 'laugh') i ? g.set(-.1, sh.y - .2, .26) : g.set(.1, sh.y - .02 + Math.sin(t * 16) * .03, .52);
       if (tn === 'clap') g.set(sd * (.035 + .17 * Math.pow(Math.abs(Math.sin(t * 3.4)), .6)), sh.y - .02, .32);
       if (tn === 'chicken') g.set(sd * .17, sh.y - .06 + Math.sin(t * 16) * .05, .1);
       if (tn === 'wiggle') g.set(sd * .3, sh.y - .02, .12);
       if (tn === 'yawn') i ? g.set(-.34, sh.y + .42, 0) : g.set(.05, sh.y + .13, .3);
-      if (o.duel) { const [b, q] = HOLD[o.duel.a] || HOLD.idle; if (!this.sb) { this.sb = V(...b); this.sd = V(...q); } if (!i) { const r = 1 - Math.exp(-dt * (o.duel.a === 'swing' ? 34 : o.duel.a === 'parry' ? 30 : 11)); this.sb.lerp(V(...b), r); this.sd.lerp(V(...q), r).normalize(); } h.position.copy(this.sb).addScaledVector(this.sd, i ? .02 : .24); this.hv[i].set(0, 0, 0); } else
+      if (o.duel) { const [b, q] = holdOf(o.duel); if (!this.sb) { this.sb = V(...b); this.sd = V(...q); } if (!i) { const r = 1 - Math.exp(-dt * (o.duel.a === 'swing' ? o.duel.flat ? 34 : 13 : o.duel.a === 'parry' ? 30 : 11)); this.sb.lerp(V(...b), r); this.sd.lerp(V(...q), r).normalize(); if (o.duel.heavy && o.duel.a === 'wind') this.sb.x += Math.sin(t * 70) * .006; } h.position.copy(this.sb).addScaledVector(this.sd, i ? .02 : .24); this.hv[i].set(0, 0, 0); } else
       if (o.wrestle) { if (i) { g.copy(G.worldToLocal(o.wrestle.p.clone())); h.position.copy(g); this.hv[i].set(0, 0, 0); } else g.set(.2, sh.y - .06, .32); }
       if (o.reach && o.reach[i]) { g.copy(G.worldToLocal(o.reach[i].clone())); }
       const v = this.hv[i]; if (o.duel) v.set(0, 0, 0); else if (o.reach && o.reach[i]) { h.position.lerp(g, 1 - Math.exp(-dt * 13)); v.set(0, 0, 0); } else v.addScaledVector(g.sub(h.position), stiff * dt).multiplyScalar(Math.max(0, 1 - damp * dt)); if (v.lengthSq() > 64) v.setLength(8); h.position.addScaledVector(v, dt);
@@ -168,7 +170,7 @@ class Animal {
       this.arm[i].set(sh, c, e); }
     this.mug.visible = pose === 'drink' || !!o.mug; if (this.mug.visible) { this.mug.position.copy(this.hand[0].position).add(V(-.05, -.02, 0)); this.mug.rotation.x = pose === 'drink' ? -1.0 : 0; }
     this.stick.visible = !!o.stick && !o.reach && pose !== 'cheer'; if (this.stick.visible) { this.stick.position.set(this.hand[1].position.x, .69, this.hand[1].position.z); }
-    this.stick.quaternion.identity(); if (o.duel) { this.stick.visible = true; this.stick.position.copy(this.sb).addScaledVector(this.sd, .56); this.stick.quaternion.setFromUnitVectors(V(0, -1, 0), this.sd); }
+    this.stick.quaternion.identity(); this.stick.scale.y = 1; if (o.duel) { this.stick.visible = true; this.stick.position.copy(this.sb).addScaledVector(this.sd, o.duel.flat ? .56 : .4); this.stick.scale.y = o.duel.flat ? 1 : .8; this.stick.quaternion.setFromUnitVectors(V(0, -1, 0), this.sd); }
     this.cig.visible = !!o.smoke; }
 }
 window.Animal = Animal; window.Noodle = Noodle;

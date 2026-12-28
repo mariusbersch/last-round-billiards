@@ -75,7 +75,15 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:
 #bubble{position:fixed;left:0;top:0;max-width:220px;background:var(--foam);color:var(--wine);font:700 15px/1.3 'Nunito Sans',system-ui;padding:9px 13px;border-radius:16px 16px 16px 4px;opacity:0;pointer-events:none;transition:opacity .15s}
 @media(max-width:560px){#elev{left:calc(max(14px,env(safe-area-inset-left)) + 92px);bottom:100px;height:88px}#aimT{left:calc(max(14px,env(safe-area-inset-left)) + 148px);bottom:100px}#aimT button{font-size:14px;min-width:84px;padding:6px 8px}#tw{top:176px}#mw{top:227px}#acts{max-width:44vw;bottom:176px}#acts button{font-size:16px;padding:8px 10px}#walkT{left:150px}#joy{transform-origin:0 100%}#bar button{width:62px;height:78px;font-size:13px}#bar{gap:5px}#bar svg{height:38px}#spin{bottom:104px;width:78px;height:78px}#power{bottom:104px;height:min(260px,38vh)}.plate{padding:6px 9px 8px}.plate b{font-size:16px}#toast{font-size:17px}}
 </style>
-<style>#lid{position:fixed;inset:0;pointer-events:none;opacity:0;transform:scale(1.35);transition:opacity .22s,transform .28s;background:radial-gradient(ellipse 58% 70% at 54% 50%,#0000 52%,#14050a99 74%,#14050af2 100%)}#lid.shut{opacity:1;transform:none}</style><div id="lid"></div>
+<style>#lid{position:fixed;inset:0;pointer-events:none;opacity:0;transform:scale(1.35);transition:opacity .22s,transform .28s;background:radial-gradient(ellipse 58% 70% at 54% 50%,#0000 52%,#14050a99 74%,#14050af2 100%)}#ouch{position:fixed;inset:0;pointer-events:none;opacity:0}#ouch.hurt{background:radial-gradient(ellipse at 50% 50%,#0000 38%,#c81f1acc 100%);animation:ouch .5s ease-out}#ouch.parry{background:radial-gradient(ellipse at 50% 45%,#fff6 0,#fff0 55%);animation:ouch .22s ease-out}@keyframes ouch{from{opacity:1}to{opacity:0}}#hud.fists #duel button,#hud.fists #fightB{display:none}@media(pointer:coarse){#hud.fists #joy{display:block!important}}#cueB{display:none}@media(pointer:coarse){#cueB{display:block;background:var(--red)}}#pad0[hidden]{display:none}button[data-key]::after,button[data-label]::after{content:attr(data-key);display:inline-block;margin-left:8px;min-width:22px;padding:1px 6px;border-radius:7px;background:#fff3dc26;box-shadow:inset 0 0 0 1.5px #fff3dc55;font:800 13px/20px 'Nunito Sans',system-ui;text-align:center;vertical-align:1px}button[data-label]::after{content:attr(data-label)}
+#acts .first::after,#card .main::after{background:#3a142022;box-shadow:inset 0 0 0 1.5px #3a142066}#bar button[data-key]::after{position:absolute;right:4px;top:4px;margin:0;min-width:20px;padding:0 4px;line-height:18px;background:var(--wine)}
+#spin::after,#elev::after,#power::after{position:absolute;left:50%;transform:translateX(-50%);font:800 13px/1 'Nunito Sans',system-ui;white-space:nowrap;text-shadow:0 1px 3px #000,0 0 5px #000}#spin::after,#elev::after{content:attr(data-label);top:-38px}#elev::after{top:-38px}#spin::after{top:-24px}#power::after{content:attr(data-label);top:-20px}
+#ctrl[hidden]{display:none!important}#ctrl input[type=range]{padding:0;min-height:34px;background:none;accent-color:var(--beer)}#ctrl label span{display:flex;justify-content:space-between}#ctrl .tick{display:flex;align-items:center;gap:10px}#ctrl .tick input{width:24px;height:24px;min-height:0;accent-color:var(--beer)}#keyN{font-weight:700;font-size:14px}
+#keyL{max-height:min(42vh,calc(100vh - 440px));min-height:150px;overflow:auto;background:var(--deep);border-radius:14px;padding:6px 12px 10px}#keyL>b{display:block;margin:12px 0 4px;color:var(--beer);font-size:18px}#keyL div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 0;font-weight:700;font-size:15px}#card #keyL button{min-height:36px;min-width:76px;font-size:15px;padding:4px 10px;background:var(--wine);box-shadow:inset 0 0 0 1.5px #fff3dc55;flex:none}#card #keyL .own{background:var(--felt)}#card #keyL .wait{background:var(--beer);color:var(--wine)}@media(pointer:coarse){#keyL,#keyN{display:none}}
+#menu button[data-key]::after{display:none}#menu .sel{outline:3px solid var(--beer);outline-offset:2px;border-radius:14px}#menu .main.sel{outline-color:var(--foam)}#menu input:focus{outline:3px solid var(--beer);outline-offset:2px}#arrows{font-size:14px;opacity:.75;text-align:center}@media(pointer:coarse){#arrows{display:none}#menu .sel{outline:none}}
+#lk{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--deep);border-radius:12px;padding:8px 14px;font-weight:800;opacity:0;transition:opacity .4s;pointer-events:none}#lk.on{opacity:1}
+@media(hover:hover) and (pointer:fine){#hud #joy{display:none!important}#hud #walkT{left:max(18px,env(safe-area-inset-left))}}
+@media(pointer:coarse){button[data-key]::after,button[data-label]::after,#spin::after,#elev::after,#power::after{display:none!important}#card .pickr button{width:52px}}#hot{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 75% 62% at 50% 106%,#ff4a18 0,#ff7a24aa 45%,#ff8a2a00 100%)}#goo{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:0}#goo svg{width:100%;height:100%;fill:#fffaf0;filter:drop-shadow(0 6px 0 #e8d3b0)}#goo.wet svg{fill:#f2a93b99;filter:none}#goo.pie{animation:goo 2.6s ease-in}#goo.wet{animation:goo 1.8s ease-in}@keyframes goo{0%{opacity:1;transform:scale(.3)}5%{transform:scale(1.12)}9%{transform:none}55%{opacity:1;transform:translateY(5%)}100%{opacity:0;transform:translateY(45%) scaleY(1.25)}}#fx{position:fixed;inset:0;pointer-events:none;opacity:0}#lid.shut{opacity:1;transform:none}</style><div id="lid"></div><div id="hot"></div><div id="ouch"></div><div id="goo"><svg viewBox="-34 -26 268 262" preserveAspectRatio="xMidYMid slice"><path d="M52 44c16-26 44-20 56-8 18-16 48-4 50 18 20 8 22 34 6 46 6 22-14 36-30 30-4 14-4 40-12 42-10 2-6-26-12-38-8 8-10 24-18 22-8-2-2-20-8-28-20 6-44-4-44-26-22-8-20-48 12-58z"/><circle cx="30" cy="34" r="9"/><circle cx="176" cy="30" r="7"/><circle cx="184" cy="136" r="10"/><circle cx="24" cy="148" r="7"/></svg></div><div id="lk">Esc or Tab frees the mouse</div><div id="fx"></div>
 <div id="pip" hidden></div>
 <div id="hud" hidden>
   <div id="top">
@@ -83,17 +91,16 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:
     <div id="mid"><button id="menuB">Menu</button><button id="viewB">Top</button></div>
     <div class="plate"><b></b><div class="dots"></div><div class="gauge"><s></s><i></i></div><div class="state"></div></div>
   </div>
-  <div id="duel"><div class="fb"><b id="fn0"></b><div id="fh0"></div></div><div class="fb"><b id="fn1"></b><div id="fh1"></div></div>
-    <p>Hold to wind up, let go to strike. Parry right before you get hit.</p>
+  <div id="duel"><div class="fb"><div id="fh0"></div></div><div class="fb"><div id="fh1"></div></div>
     <div id="pad0"><button id="sw0">Swing</button><button id="pa0">Parry</button></div><div id="pad1"><button id="sw1">Swing</button><button id="pa1">Parry</button></div></div>
   <div id="mini"><div id="mP"><b id="mT"></b><span id="mI"></span></div><div id="mS" role="status"></div><div id="mG" hidden><i></i></div><button id="mB">Go</button><button id="mX">Leave</button></div>
   <button id="fightB" hidden>5 behind: start a ruckus</button>
   <div id="tw"><button id="tauntB" aria-label="Taunt">Taunt</button><div id="jeers" hidden></div></div>
-  <div id="mw"><div id="box" hidden><p id="now"></p><div id="tunes"></div><button id="singB">Singer on</button><label for="vol">Volume<input id="vol" type="range" min="0" max="100"></label></div></div>
+  <div id="mw"><div id="box" hidden><p id="now"></p><div id="tunes"></div><button id="singB">Singer on</button><label for="vol">Volume (keys - and +)<input id="vol" type="range" min="0" max="100"></label></div></div>
   <div id="toast" role="status"></div>
   <div id="spin" class="grab" role="slider" aria-label="Spin: where the cue tip hits the ball" tabindex="0"><div id="dot"></div></div>
   <div id="elev" class="grab" role="slider" aria-label="Raise the cue to jump"><span>Jump</span><div id="ek">0°</div></div>
-  <div id="joy" class="grab" aria-label="Walk"><div id="jk"></div></div><div id="walkT"><button id="crouch">Crouch</button><button id="markB">Mark</button><button id="wipeB" hidden>Wipe marks</button></div><div id="aimT"><button id="crouchA">Crouch</button><button id="linesB">Lines on</button></div><div id="cross"></div><div id="acts"></div>
+  <div id="joy" class="grab" aria-label="Walk"><div id="jk"></div></div><div id="walkT"><button id="tossB">Grab something</button><button id="cueB">Swing cue</button><button id="crouch">Crouch</button><button id="markB">Mark</button><button id="wipeB" hidden>Wipe marks</button></div><div id="aimT"><button id="crouchA">Crouch</button><button id="linesB">Lines on</button></div><div id="cross"></div><div id="acts"></div>
   <div id="bar"><button id="walkB"><svg viewBox="0 0 38 44"><g fill="#fff3dc"><ellipse cx="12" cy="29" rx="6.5" ry="8"/><circle cx="5" cy="18" r="3"/><circle cx="12" cy="15" r="3.2"/><circle cx="19" cy="18" r="3"/><ellipse cx="28" cy="17" rx="5" ry="6"/><circle cx="22" cy="8" r="2.4"/><circle cx="28" cy="5" r="2.6"/><circle cx="34" cy="8" r="2.4"/></g></svg>Walk</button>
     <button id="beer"><svg viewBox="0 0 38 44"><path d="M27 17h6q3 0 3 4v8q0 5-6 5h-3" fill="none" stroke="#fff3dc" stroke-width="4"/><path d="M5 14h23l-2 27H7z" fill="#f2a93b"/><path d="M5 14h6l1 27H7z" fill="#ffd077"/><path d="M3 14q-2-7 5-7 2-5 8-3 6-3 8 2 7 0 6 8-3 4-6 1-3 5-7 0-3 4-7 0-4 3-7-1z" fill="#fff3dc"/></svg>Beer</button>
     <button id="shot"><svg viewBox="0 0 38 44"><path d="M9 16h20l-3 25H12z" fill="#fff3dc55"/><path d="M10 23h18l-2 14H12z" fill="#e2483d"/><path d="M9 16h20l-3 25H12z" fill="none" stroke="#fff3dc" stroke-width="2.5"/></svg>Schnapps</button>
@@ -129,23 +136,36 @@ details{font-size:15px}summary{cursor:pointer;font-weight:800;min-height:32px}de
     <button id="vsHot">Two players, one screen</button>
     <button id="online">Play online</button>
     <div class="row"><button id="roam" class="quiet">Walk around</button><button id="solo" class="quiet">Practise</button></div>
+    <button id="ctrlB" class="quiet">Keys and mouse</button>
+    <p id="arrows">Arrow keys and Enter</p>
     <details><summary>How to play</summary><ul>
-      <li>Drag to aim, or tap a spot. Pull the power knob down and let go. Slide it back up to cancel.</li>
+      <li>With a mouse: click once and the camera follows it. At the table that is your aim; hold the left button, pull back and let go to shoot, push forward again to cancel. Hold the right button to move the white when you may place it. Esc or Tab frees the mouse.</li>
+      <li>With a finger: drag to aim, or tap a spot. Pull the power knob down and let go.</li>
       <li>The red dot sets where the tip hits: low draws back, high follows, sides grab the rail.</li>
       <li>Crouch drops you down behind the cue with one eye closed: zoomed in, steadier, no double vision, but dark at the sides. Lines switches the aiming lines off.</li>
       <li>Pick your bridge hand before the game. For jump shots everyone goes up on their fingertips.</li>
       <li>While walking, put the small circle on a ball, the cloth or a rail and press Mark, or just tap the spot. The chalk dot stays until the next shot. Mark it again to remove it.</li>
       <li>Every game draws a house rule: after a foul the white goes on the line, or anywhere on the table. The six tables play differently.</li>
-      <li>Five balls behind? On your turn you may walk up and hit the other player with your cue. Hold Swing and let go to strike, press Parry just before you get hit. A parry stuns them. The winner of the ruckus wins the round.</li>
+      <li>Swing your cue at anyone in the pub and they will fight back: click on them, right-click, or press R. In a fight, point left, right or up to choose the side. Click to strike, hold longer for a heavy blow, and hold the right button to guard that side. Raise your guard just before the hit lands and you stun them. On a phone, swipe to strike and hold a finger still to guard.</li>
+      <li>Five balls behind on your turn? Hit your opponent. Whoever wins that fight wins the round. Any other time it is just a fight.</li>
+      <li>Press Z while walking to pull something out of your coat, or to pick up what lies at your feet. Hold the left button (or Z) and let go to throw it, right-click for something else. Hit someone and they may throw something back; the third time they come for you. A hit player's cue wobbles for a few seconds. Thrown things never move the balls.</li>
       <li>Walk up to anyone in the pub and challenge them: pool, the knife game, darts, arm wrestling or beer sliding. Winning pays two coins. Mess up the knife game and you lose a finger, which makes your aim shakier until Walt staples it back on. Music is picked at the jukebox.</li>
       <li>Taunt works any time, also while the other one is aiming. They get to do it to you too.</li>
       <li>Raise the Jump slider to hop over balls. Add side spin and the white curves.</li>
       <li>Walk gets you up from the table in first person. Look at the shot, crouch to ball height, then shoot from where you stand.</li>
       <li>If the white drops or flies off, whoever is next has to fetch it and carry it back.</li>
-      <li>One beer loosens you up. The fourth one doesn't. A smoke steadies you for three shots but fogs the room.</li>
+      <li>One beer loosens you up. The fourth one doesn't. A smoke steadies you for three shots but fogs the room. It also burns down while you aim: after about half a minute it reaches your lips and stings, which knocks your aim off and costs you the steady hands.</li>
+      <li>Stay dry for three shots and you get the shakes: trembling cue, short aiming line, grey world. They come in waves, so shoot in a quiet moment, light one, or have a drink.</li>
       <li>Each ball you pot earns a coin. Two coins buy your opponent a schnapps.</li>
-      <li>Keys: WASD walk, Shift run, C crouch, Q mark, L lines, T taunt (or 1 to 6), E use, F stand up or shoot, V switch view. In a ruckus: A swing, S parry (second player K and L). At the table W and S raise the cue, Space shoots.</li>
+      <li>Every button shows its key. Change any of them, and the mouse speed, under Keys and mouse in the menu; the keys named here are the standard ones. - and + change the mouse speed while you play. Without a button: WASD walks, Shift runs, F stands up or goes back to shoot, IJKL moves the spin and U centres it, W and S raise and lower the cue, arrows aim (with Shift very finely), Space shoots. In a fight: WASD steps, arrows pick the side, Space strikes, Shift guards.</li>
       <li>Music: nine original songs about losing everything but the truck, played on the FluidR3 GM instruments by Frank Wen (MIT licence).</li></ul></details>
+  </section>
+  <section id="ctrl" style="display:grid;gap:12px" hidden>
+    <label for="s_look"><span>Mouse speed when looking around <b id="v_look"></b></span><input id="s_look" type="range" min="20" max="300" step="5"></label>
+    <label for="s_aim"><span>Mouse speed when aiming <b id="v_aim"></b></span><input id="s_aim" type="range" min="20" max="300" step="5"></label>
+    <label class="tick"><input id="flip" type="checkbox">Flip up and down</label>
+    <p id="keyN" role="status"></p><div id="keyL"></div>
+    <div class="row"><button id="ctrlR" class="quiet">Back to standard</button><button id="ctrlX">Done</button></div>
   </section>
   <section id="lobby" style="display:grid;gap:10px" hidden>
     <label for="nick">Your name<input id="nick" maxlength="14" autocomplete="off" placeholder="Player"></label>
@@ -157,5 +177,5 @@ details{font-size:15px}summary{cursor:pointer;font-weight:800;min-height:32px}de
   </section>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-<script src="room.js"></script><script src="physics.js"></script><script src="scene.js"></script><script src="hands.js"></script><script src="music.js"></script><script src="animals.js"></script><script src="bar.js"></script><script src="ruckus.js"></script><script src="pubgames.js"></script><script src="game.js"></script>
+<script src="room.js"></script><script src="physics.js"></script><script src="scene.js"></script><script src="hands.js"></script><script src="music.js"></script><script src="animals.js"></script><script src="bar.js"></script><script src="ruckus.js"></script><script src="toss.js"></script><script src="pubgames.js"></script><script src="game.js"></script>
 </body></html>

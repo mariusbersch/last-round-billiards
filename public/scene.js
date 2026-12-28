@@ -137,11 +137,16 @@ const puffs = []; for (let i = 0; i < 70; i++) { const s = new T.Sprite(new T.Sp
 let puffClock = 0;
 const spawn = (burst) => { const p = puffs.find(p => p.life <= 0); if (!p) return; p.max = p.life = burst ? 5 : 7 + Math.random() * 6; p.size = burst ? 0.12 : 0.3 + Math.random() * 0.4; p.burst = burst; p.s.material.rotation = Math.random() * 6; p.dx = (Math.random() - .5) * (burst ? .16 : .07); p.dz = burst ? .08 + Math.random() * .12 : (Math.random() - .5) * .05; p.up = burst ? .06 : .012; p.s.position.set(burst ? .5 + Math.random() * .1 : (Math.random() - .5) * 2.7, burst ? .13 : .1 + Math.random() * .28, burst ? -(W + .1) : (Math.random() - .5) * 1.4); p.s.visible = true; };
 
-// ---- double vision
+// ---- what drink (or no drink) does to your eyes
+let rushV = 0, rushW = 0, rushA = 0; const calmFx = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rt = new T.WebGLRenderTarget(4, 4, { samples: 4 }); rt.texture.encoding = T.sRGBEncoding;
-const post = new T.ShaderMaterial({ uniforms: { t: { value: rt.texture }, k: { value: 0 }, c: { value: 0 } }, depthTest: false,
+const post = new T.ShaderMaterial({ uniforms: { t: { value: rt.texture }, k: { value: 0 }, c: { value: 0 }, w: { value: 0 }, r: { value: 0 }, s: { value: 0 } }, depthTest: false,
   vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
-  fragmentShader: 'varying vec2 u;uniform sampler2D t;uniform float k,c;void main(){vec2 w=u+k*.003*vec2(sin(u.y*9.+c*1.7),cos(u.x*8.+c*1.3));vec2 d=k*.013*vec2(cos(c*.7),.45*sin(c*.9));gl_FragColor=mix(texture2D(t,w+d*.5),texture2D(t,w-d*.5),.42);\n#include <encodings_fragment>\n}' });
+  fragmentShader: `varying vec2 u;uniform sampler2D t;uniform float k,c,w,r,s;void main(){vec2 v=u-.5;float l=dot(v,v);vec2 p=u+k*.003*vec2(sin(u.y*9.+c*1.7),cos(u.x*8.+c*1.3))+v*r*(.05*sin(sqrt(l)*17.-c*6.)-.04);vec2 d=k*.013*vec2(cos(c*.7),.45*sin(c*.9))+r*.012*vec2(cos(c*2.1),sin(c*1.7));vec2 e=v*l*(r*.05+k*.03);
+vec4 a=texture2D(t,p+d*.5),b=texture2D(t,p-d*.5);vec3 q=mix(a,b,.42).rgb;q.r=mix(q.r,texture2D(t,p+d*.5+e).r,.6);q.b=mix(q.b,texture2D(t,p-d*.5-e).b,.6);
+float g=.012+.02*r;vec3 h=texture2D(t,p+vec2(g,g)).rgb+texture2D(t,p+vec2(-g,g)).rgb+texture2D(t,p+vec2(g,-g)).rgb+texture2D(t,p-vec2(g,g)).rgb;q+=max(h*.25-.12,0.)*(w*.12+r*.26);
+float y=dot(q,vec3(.3,.59,.11));q=mix(vec3(y),q,1.+w*.22+r*.25-s*.6);q*=mix(vec3(1.),vec3(1.12,.98,.78),w*.8);q+=vec3(.5,.2,.03)*smoothstep(.12,.5,l)*(w*.2+r*.3);
+q*=mix(vec3(1.),vec3(.8,.93,1.08),s);float u2=fract(c*1.15),z=exp(-u2*9.)+.6*exp(-abs(u2-.24)*16.);q*=1.-s*smoothstep(.07,.42,l)*(.62+.25*z);gl_FragColor=vec4(q,1.);\n#include <encodings_fragment>\n}` });
 const quad = new T.Mesh(new T.PlaneGeometry(2, 2), post); quad.frustumCulled = false; const qs = new T.Scene(); qs.add(quad); const qc = new T.Camera();
 
 function size() { const w = innerWidth, h = innerHeight, d = Math.min(devicePixelRatio || 1, 2); ren.setPixelRatio(d); ren.setSize(w, h, false); rt.setSize(w * d, h * d); cam.aspect = w / h; cam.fov = w < h ? 58 : 45; cam.updateProjectionMatrix(); }
@@ -166,6 +171,7 @@ window.View = {
   marks(b, p) { // b: { x, y, nx, ny } on a ball. p: { x, y, z } on the table
     chalk[0].visible = !!b; if (b) { chalk[0].position.copy(v3(b.x + b.nx * R * 1.045, b.y + b.ny * R * 1.045, R)); chalk[0].lookAt(chalk[0].position.clone().add(v3(b.nx, b.ny, 0))); }
     chalk[1].visible = !!p; if (p) { chalk[1].position.copy(v3(p.x, p.y, p.z + 0.001)); chalk[1].rotation.set(-Math.PI / 2, 0, 0); } },
+  breathe(at, dir) { spawn(true); const p = puffs.filter(p => p.burst && p.life === p.max).pop(); if (!p) return; p.s.position.copy(at); p.size = .05; p.max = p.life = 2.6; const v = .32 + Math.random() * .3; p.dx = dir.x * v + (Math.random() - .5) * .14; p.dz = dir.z * v + (Math.random() - .5) * .14; p.up = dir.y * v + .04 + Math.random() * .05; },
   kick(v) { shake = Math.min(0.02, shake + v); },
   cam, v3, canvas, handRing, balls,
   // b: [{x,y,on,wx,wy,wz,hole}]
@@ -181,6 +187,7 @@ window.View = {
     cue.scale.set(o.low ? 0.62 : 1, o.low ? 0.62 : 1, 1); cue.position.copy(v3(x - dx * back + dy * a * R, y - dy * back - dx * a * R, h)); cue.lookAt(cue.position.clone().add(v3(-dx * ec, -dy * ec, el)));
     if (len <= 0) return; if (o.land) { ghost.visible = true; ghost.position.copy(v3(o.land.x, o.land.y, 0.0024)); ghost.scale.setScalar(1.25); return; } ghost.scale.setScalar(1); const g = o.guide, l1 = Math.min(g.d, len); setLine(lines[0], x + dx * R, y + dy * R, x + dx * l1, y + dy * l1);
     if (g.d <= len) { ghost.visible = true; ghost.position.copy(v3(g.x, g.y, 0.0024)); const r = Math.min(0.32, len - g.d) ; if (g.ox !== undefined) { setLine(lines[1], g.bx + g.ox * R, g.by + g.oy * R, g.bx + g.ox * (R + r * g.cos), g.by + g.oy * (R + r * g.cos)); setLine(lines[2], g.x, g.y, g.x + g.tx * r * 0.7 * g.sin, g.y + g.ty * r * 0.7 * g.sin); } } },
+  rush(v, wait) { rushV = v; rushW = wait; },
   drink() { mugLevel = 1; mugGoal = 0; setTimeout(() => mugGoal = 1, 2600); },
   puff() { cig.visible = true; for (let i = 0; i < 9; i++) setTimeout(() => spawn(true), i * 130); },
   frame(dt, t, s) { // s: {haze, drunk, smoking}
@@ -190,7 +197,8 @@ window.View = {
     for (const p of puffs) { if (p.life <= 0) { p.s.visible = false; continue; } p.life -= dt; const f = 1 - p.life / p.max, m = p.s; m.position.x += p.dx * dt; m.position.z += p.dz * dt; m.position.y += p.up * dt; m.scale.setScalar(p.size * (1 + f * (p.burst ? 2.4 : 0.7))); m.material.rotation += dt * 0.06; m.material.opacity = Math.sin(Math.min(1, f) * Math.PI) * (p.burst ? 0.4 : 0.3); }
     shades.visible = cam.position.y < 1.0; if (shake > 1e-4) { cam.position.x += (Math.random() - .5) * shake; cam.position.y += (Math.random() - .5) * shake; cam.rotation.z += (Math.random() - .5) * shake * 0.6; shake *= Math.exp(-dt * 9); } props.visible = true;
     const solo = s.pip && s.pip.solo; if (solo) solo.forEach(o => o.visible = false);
-    if (s.drunk > 0.02) { post.uniforms.k.value = s.drunk; post.uniforms.c.value = t; ren.setRenderTarget(rt); ren.render(scene, cam); ren.setRenderTarget(null); ren.render(qs, qc); } else ren.render(scene, cam);
+    if (rushW > 0) rushW -= dt; else { rushV *= Math.exp(-dt * .55); if (rushV < .02) rushV = 0; } const rv = rushW > 0 ? 0 : rushV * (calmFx ? .25 : 1); rushA += (rv - rushA) * Math.min(1, dt * 5);
+    const U = post.uniforms; if (s.drunk > 0.02 || s.warm > .02 || s.shakes > .02 || rushA > .02) { U.k.value = s.drunk; U.c.value = t; U.w.value = s.warm || 0; U.s.value = s.shakes || 0; U.r.value = rushA * (s.low ? .35 : 1); ren.setRenderTarget(rt); ren.render(scene, cam); ren.setRenderTarget(null); ren.render(qs, qc); } else ren.render(scene, cam);
     if (solo) solo.forEach(o => o.visible = true);
     if (s.pip) { const { x, y, w, h, eye, at } = s.pip; cam2.aspect = w / h; cam2.updateProjectionMatrix(); cam2.position.copy(eye); cam2.lookAt(at); const m = mark.visible, v = [chalk[0].visible, chalk[1].visible]; mark.visible = chalk[0].visible = chalk[1].visible = false; ren.shadowMap.autoUpdate = false; ren.setScissorTest(true); ren.setScissor(x, innerHeight - y - h, w, h); ren.setViewport(x, innerHeight - y - h, w, h); ren.render(scene, cam2); ren.setScissorTest(false); ren.setViewport(0, 0, innerWidth, innerHeight); ren.shadowMap.autoUpdate = true; mark.visible = m; [chalk[0].visible, chalk[1].visible] = v; } }
 };
