@@ -27,4 +27,9 @@ async function join(name) {
   };
 }
 window.claude = { use: async what => what === 'room' ? { join } : null };
+// tell an open page when a new version of the game is out
+const files = s => (s.match(/[a-z]+\.js\?v=\w+/g) || []).join(); let told = false, asked = 0;
+async function look() { if (told || document.hidden || Date.now() - asked < 60000) return; asked = Date.now(); try { const now = files(await (await fetch('/', { cache: 'no-store' })).text()), all = files([...document.scripts].map(s => s.src).join(' ')); if (!now || now === all) return; told = true;
+  const b = document.createElement('button'); b.textContent = 'New version of the game. Reload'; b.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;background:#f2a93b;color:#3a1420;font-size:17px;padding:10px 20px'; b.onclick = () => location.reload(); document.body.append(b); } catch {} }
+setInterval(look, 180000); addEventListener('visibilitychange', look);
 }

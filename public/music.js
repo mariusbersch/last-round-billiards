@@ -20,6 +20,24 @@ const pads = (c, lo) => c.t.slice(0, 3).map(i => near(c.r + i, lo)).sort((a, b) 
    d drums, a acoustic (strum or arp), g clean guitar (arp), p power chords (rhythm as [beat, length]), ch chug, rf riff, b bass, pd pads, ld lead line, vx singer, sl lead solo */
 const RING = [[0, 1.45], [1.5, .45], [2, 1.95]], PUSH = [[0, .95], [1, .45], [1.5, .95], [2.5, 1.45]], HOLD = [[0, 3.95]], DRIVE = [0, .5, 1, 1.5, 2, 2.5, 3, 3.5].map(t => [t, .46]);
 const SONGS = [
+{ id: 'minivan', genre: 'Highway to nowhere', name: 'To Hell in a Minivan', bpm: 99, sw: .63, key: [8, 0], hook: 'fiddle',
+  V: ['Ab|Db|Ab|Eb|Ab|Db|Eb|Ab', 'Ab3/2 C4/1 Eb4/2 C4/1 Ab3/2|Db4/3 Ab3/1 F3/4|C4/2 C4/1 Bb3/1 Ab3/2 Eb3/2|G3/2 Bb3/1 Eb4/5|Eb4/2 C4/1 Eb4/2 C4/1 Ab3/2|F4/2 Db4/1 Ab3/3 r/2|Bb3/2 Eb4/1 G4/2 F4/1 Eb4/2|Ab3/6 r/2'],
+  C: ['Db|Ab|Eb|Fm|Db|Ab|Eb|Ab', 'F4/2 Ab4/1 F4/2 Db4/1 F4/2|Eb4/3 C4/1 Ab3/4|Bb3/2 Eb4/1 G4/2 Eb4/1 Bb3/2|C4/3 Ab3/1 F3/4|F4/2 F4/1 Ab4/2 F4/1 Db4/2|Eb4/2 C4/1 Eb4/5|G4/2 F4/1 Eb4/2 Bb3/1 G3/2|Ab3/6 r/2'], B: ['Fm|Db|Ab|Eb|Db|Ab|Eb|Eb'], rhythm: [[0, .9], [1, .9], [2, .9], [3, .9]], verse: { a: 'strum', bj: 1, b: 'root', d: 'stomp' }, pre: 'organ', solo: 'harm', acoustic: 1 },
+{ id: 'grill', genre: 'Barbecue boogie', name: 'The Grill Is Still Mine', bpm: 132, key: [9, 0], hook: 'harm',
+  V: ['A|A|D|A|D|D|E|E', 'A3/2 C#4/2 E4/2 C#4/2|E4/3 C#4/1 A3/4|D4/2 F#4/2 D4/2 A3/2|C#4/6 r/2|F#4/2 D4/1 A3/1 D4/4|D4/2 F#4/2 A4/2 F#4/2|E4/3 D4/1 B3/2 G#3/2|B3/4 r/4'],
+  C: ['D|A|E|A|D|A|E|A', 'F#4/3 A4/1 F#4/2 D4/2|E4/4 C#4/2 A3/2|G#4/2 E4/2 B3/2 E4/2|A4/3 E4/1 C#4/4|F#4/2 F#4/1 A4/3 F#4/2|E4/3 C#4/1 E4/4|G#4/2 F#4/1 E4/1 D4/2 B3/2|A3/6 r/2'], B: ['F#m|D|A|E|F#m|D|E|E'], rhythm: DRIVE, verse: { cg: 1, b: 'eight', d: 'drive' }, pre: 'organ' },
+{ id: 'lawyer', genre: 'Courthouse waltz', name: 'My Lawyer Cried Too', bpm: 160, bt: 6, key: [2, 0], hook: 'cello', keys: 1,
+  V: ['D|A|Bm|G|D|A|G|A', 'F#3/1 A3/1 D4/1 D4/2 A3/1|C#4/2 B3/1 A3/3|D4/1 C#4/1 B3/1 F#3/3|G3/1 B3/1 D4/1 D4/2 B3/1|A3/1 D4/1 F#4/1 F#4/2 D4/1|E4/2 C#4/1 A3/3|B3/1 D4/1 G4/1 F#4/2 D4/1|E4/4 r/2'],
+  C: ['G|D|A|Bm|G|D|A|D', 'G4/2 F#4/1 D4/2 B3/1|F#4/2 D4/1 A3/3|E4/2 C#4/1 E4/2 A4/1|F#4/2 E4/1 D4/3|G4/2 A4/1 B4/2 G4/1|A4/2 F#4/1 D4/3|E4/1 F#4/1 E4/1 C#4/2 A3/1|D4/4 r/2'], B: ['Bm|G|D|A|Em|G|A|A'], rhythm: [[0, 2.9], [3, 2.9]], verse: { a: 'arp', b: 'root', d: 'rim' }, pre: 'cello', solo: 'fiddle' },
+{ id: 'swipe', genre: 'Dating app disaster', name: 'Swipe Left on Love', bpm: 118, key: [11, 1], hook: 'gl',
+  V: ['Bm|Bm|G|G|D|D|A|A', 'F#3/1 B3/1 B3/1 D4/2 B3/1 F#3/2|A3/2 B3/2 r/4|G3/1 B3/1 D4/2 B3/1 G3/1 B3/2|D4/2 B3/2 G3/2 r/2|F#4/2 D4/1 A3/1 D4/2 F#4/2|E4/1 D4/1 A3/2 F#3/2 r/2|A3/2 C#4/2 E4/2 C#4/2|E4/4 C#4/2 r/2'],
+  C: ['G|A|Bm|D|G|A|Bm|A', 'D4/2 G4/2 G4/2 F#4/1 D4/1|E4/3 C#4/1 A3/4|F#4/2 F#4/1 E4/1 D4/2 B3/2|A3/2 D4/2 F#4/4|B4/3 A4/1 G4/2 D4/2|A4/2 E4/2 C#4/2 E4/2|F#4/3 D4/1 B3/4|C#4/2 E4/4 r/2'], B: ['Em|G|D|A|Em|G|A|A'], rhythm: PUSH, verse: { g: 1, b: 'eight', d: 'half' }, pre: 'choir' },
+{ id: 'bobber', genre: 'Lakeside philosophy', name: 'Bobber Don\'t Lie', bpm: 96, sw: .56, key: [7, 0], hook: 'whistle',
+  V: ['G|C|G|D|Em|C|D|D', 'D4/2 B3/1 G3/1 B3/2 D4/2|E4/3 C4/1 G3/4|B3/2 D4/1 E4/1 D4/2 B3/2|A3/6 r/2|G3/1 B3/1 E4/2 D4/1 B3/1 G3/2|C4/3 E4/1 G4/4|F#4/2 E4/1 D4/1 A3/2 D4/2|A3/4 r/4'],
+  C: ['C|D|G|Em|C|D|G|G', 'E4/2 G4/2 E4/1 D4/1 C4/2|D4/3 F#4/1 A4/4|G4/2 D4/2 B3/2 D4/2|E4/3 G4/1 B3/4|C4/2 E4/2 G4/3 E4/1|F#4/2 A4/2 F#4/2 D4/2|G4/4 D4/2 B3/2|G3/6 r/2'], B: ['Em|C|G|D|Em|C|D|D'], rhythm: RING, verse: { a: 'arp', bj: 1, b: 'root', d: 'half' }, pre: 'fiddle', solo: 'fiddle', acoustic: 1 },
+{ id: 'recliner', genre: 'Living room doom', name: 'King of the Recliner', bpm: 72, key: [0, 1], hook: 'gl', bell: 1, riff: 'C2/2 r/1 C2/1 Eb2/1 F2/1 Eb2/1 C2/1|C2/2 r/1 C2/1 F#2/1 F2/1 Eb2/2',
+  V: ['C5|C5|C5|C5|C5|C5|C5|C5', 'G3/2 Eb3/1 C3/1 Eb3/2 F3/2|G3/4 r/4|C4/2 Bb3/1 G3/1 F3/2 Eb3/2|C3/6 r/2|G3/1 Bb3/1 C4/2 Eb4/2 C4/2|Bb3/3 G3/1 F3/2 r/2|Eb4/2 C4/1 Bb3/1 G3/2 Bb3/2|C4/6 r/2'],
+  C: ['Ab|Eb|Bb|Cm|Ab|Eb|Bb|G', 'C4/2 Eb4/2 Ab4/3 G4/1|G4/3 Eb4/1 Bb3/4|D4/2 F4/2 Bb4/2 F4/2|Eb4/3 D4/1 C4/4|Eb4/2 C4/2 Ab4/3 Eb4/1|G4/2 Eb4/2 Bb3/2 G4/2|F4/3 D4/1 Bb3/2 D4/2|D4/4 B3/2 G3/2'], B: ['Cm|Cm|Ab|Ab|Fm|Fm|G|G'], rhythm: PUSH, verse: { rf: 1, d: 'tom' }, pre: 'choir' },
 { id: 'weekend', genre: 'Arena heartbreak', name: 'Every Other Weekend', bpm: 74, key: [2, 0], hook: 'harm',
   V: ['Dadd9|Dadd9|Aadd9|Aadd9|Bm7|Bm7|G|Asus4', 'r/2 F#3/1 A3/1 B3/2 A3/2|F#3/3 E3/1 D3/4|r/2 E3/1 A3/1 B3/2 C#4/2|A3/6 r/2|r/2 B3/1 D4/1 D4/2 C#4/2|B3/3 A3/1 F#3/4|G3/2 B3/2 D4/3 B3/1|C#4/4 A3/2 r/2'],
   C: ['D|A|Bm|G|D|A|G|A', 'D4/3 E4/1 F#4/4|E4/3 D4/1 C#4/2 A3/2|D4/3 C#4/1 D4/2 F#4/2|E4/1 D4/1 B3/4 r/2|D4/3 E4/1 F#4/2 A4/2|G4/2 F#4/1 E4/3 C#4/2|D4/2 B3/2 D4/2 G4/2|F#4/1 E4/5 r/2'], B: ['Bm|G|D|A|Bm|G|Em|A'], rhythm: RING, verse: { g: 1, b: 'root', d: 'rim' }, pre: 'strings' },
@@ -68,24 +86,6 @@ const SONGS = [
 { id: 'lastcall', genre: 'Closing-time singalong', name: 'Last Call for Dale', bpm: 104, sw: .6, key: [5, 0], hook: 'harm',
   V: ['F|C|Bb|F|Dm|Bb|C|C', 'A3/2 C4/1 D4/1 C4/2 A3/2|G3/3 A3/1 G3/4|Bb3/2 D4/1 F4/1 D4/2 Bb3/2|A3/4 C4/2 r/2|D4/2 F4/1 E4/1 D4/2 A3/2|Bb3/3 A3/1 F3/4|G3/2 C4/2 E4/2 D4/2|C4/6 r/2'],
   C: ['Bb|F|C|F|Bb|F|C|F', 'D4/2 F4/2 F4/3 D4/1|C4/2 F4/2 A4/4|G4/2 E4/2 C4/2 E4/2|F4/3 C4/1 A3/4|D4/2 F4/2 Bb4/3 A4/1|A4/2 F4/2 C4/2 F4/2|E4/2 G4/2 E4/2 C4/2|F4/6 r/2'], B: ['Dm|Bb|F|C|Dm|Bb|C|C'], rhythm: [[0, .9], [1, .9], [2, .9], [3, .9]], verse: { k: 1, bj: 1, b: 'root', d: 'stomp' }, pre: 'organ', keys: 1, solo: 'fiddle' },
-{ id: 'minivan', genre: 'Highway to nowhere', name: 'To Hell in a Minivan', bpm: 99, sw: .63, key: [8, 0], hook: 'fiddle',
-  V: ['Ab|Db|Ab|Eb|Ab|Db|Eb|Ab', 'Ab3/2 C4/1 Eb4/2 C4/1 Ab3/2|Db4/3 Ab3/1 F3/4|C4/2 C4/1 Bb3/1 Ab3/2 Eb3/2|G3/2 Bb3/1 Eb4/5|Eb4/2 C4/1 Eb4/2 C4/1 Ab3/2|F4/2 Db4/1 Ab3/3 r/2|Bb3/2 Eb4/1 G4/2 F4/1 Eb4/2|Ab3/6 r/2'],
-  C: ['Db|Ab|Eb|Fm|Db|Ab|Eb|Ab', 'F4/2 Ab4/1 F4/2 Db4/1 F4/2|Eb4/3 C4/1 Ab3/4|Bb3/2 Eb4/1 G4/2 Eb4/1 Bb3/2|C4/3 Ab3/1 F3/4|F4/2 F4/1 Ab4/2 F4/1 Db4/2|Eb4/2 C4/1 Eb4/5|G4/2 F4/1 Eb4/2 Bb3/1 G3/2|Ab3/6 r/2'], B: ['Fm|Db|Ab|Eb|Db|Ab|Eb|Eb'], rhythm: [[0, .9], [1, .9], [2, .9], [3, .9]], verse: { a: 'strum', bj: 1, b: 'root', d: 'stomp' }, pre: 'organ', solo: 'harm', acoustic: 1 },
-{ id: 'grill', genre: 'Barbecue boogie', name: 'The Grill Is Still Mine', bpm: 132, key: [9, 0], hook: 'harm',
-  V: ['A|A|D|A|D|D|E|E', 'A3/2 C#4/2 E4/2 C#4/2|E4/3 C#4/1 A3/4|D4/2 F#4/2 D4/2 A3/2|C#4/6 r/2|F#4/2 D4/1 A3/1 D4/4|D4/2 F#4/2 A4/2 F#4/2|E4/3 D4/1 B3/2 G#3/2|B3/4 r/4'],
-  C: ['D|A|E|A|D|A|E|A', 'F#4/3 A4/1 F#4/2 D4/2|E4/4 C#4/2 A3/2|G#4/2 E4/2 B3/2 E4/2|A4/3 E4/1 C#4/4|F#4/2 F#4/1 A4/3 F#4/2|E4/3 C#4/1 E4/4|G#4/2 F#4/1 E4/1 D4/2 B3/2|A3/6 r/2'], B: ['F#m|D|A|E|F#m|D|E|E'], rhythm: DRIVE, verse: { cg: 1, b: 'eight', d: 'drive' }, pre: 'organ' },
-{ id: 'lawyer', genre: 'Courthouse waltz', name: 'My Lawyer Cried Too', bpm: 160, bt: 6, key: [2, 0], hook: 'cello', keys: 1,
-  V: ['D|A|Bm|G|D|A|G|A', 'F#3/1 A3/1 D4/1 D4/2 A3/1|C#4/2 B3/1 A3/3|D4/1 C#4/1 B3/1 F#3/3|G3/1 B3/1 D4/1 D4/2 B3/1|A3/1 D4/1 F#4/1 F#4/2 D4/1|E4/2 C#4/1 A3/3|B3/1 D4/1 G4/1 F#4/2 D4/1|E4/4 r/2'],
-  C: ['G|D|A|Bm|G|D|A|D', 'G4/2 F#4/1 D4/2 B3/1|F#4/2 D4/1 A3/3|E4/2 C#4/1 E4/2 A4/1|F#4/2 E4/1 D4/3|G4/2 A4/1 B4/2 G4/1|A4/2 F#4/1 D4/3|E4/1 F#4/1 E4/1 C#4/2 A3/1|D4/4 r/2'], B: ['Bm|G|D|A|Em|G|A|A'], rhythm: [[0, 2.9], [3, 2.9]], verse: { a: 'arp', b: 'root', d: 'rim' }, pre: 'cello', solo: 'fiddle' },
-{ id: 'swipe', genre: 'Dating app disaster', name: 'Swipe Left on Love', bpm: 118, key: [11, 1], hook: 'gl',
-  V: ['Bm|Bm|G|G|D|D|A|A', 'F#3/1 B3/1 B3/1 D4/2 B3/1 F#3/2|A3/2 B3/2 r/4|G3/1 B3/1 D4/2 B3/1 G3/1 B3/2|D4/2 B3/2 G3/2 r/2|F#4/2 D4/1 A3/1 D4/2 F#4/2|E4/1 D4/1 A3/2 F#3/2 r/2|A3/2 C#4/2 E4/2 C#4/2|E4/4 C#4/2 r/2'],
-  C: ['G|A|Bm|D|G|A|Bm|A', 'D4/2 G4/2 G4/2 F#4/1 D4/1|E4/3 C#4/1 A3/4|F#4/2 F#4/1 E4/1 D4/2 B3/2|A3/2 D4/2 F#4/4|B4/3 A4/1 G4/2 D4/2|A4/2 E4/2 C#4/2 E4/2|F#4/3 D4/1 B3/4|C#4/2 E4/4 r/2'], B: ['Em|G|D|A|Em|G|A|A'], rhythm: PUSH, verse: { g: 1, b: 'eight', d: 'half' }, pre: 'choir' },
-{ id: 'bobber', genre: 'Lakeside philosophy', name: 'Bobber Don\'t Lie', bpm: 96, sw: .56, key: [7, 0], hook: 'whistle',
-  V: ['G|C|G|D|Em|C|D|D', 'D4/2 B3/1 G3/1 B3/2 D4/2|E4/3 C4/1 G3/4|B3/2 D4/1 E4/1 D4/2 B3/2|A3/6 r/2|G3/1 B3/1 E4/2 D4/1 B3/1 G3/2|C4/3 E4/1 G4/4|F#4/2 E4/1 D4/1 A3/2 D4/2|A3/4 r/4'],
-  C: ['C|D|G|Em|C|D|G|G', 'E4/2 G4/2 E4/1 D4/1 C4/2|D4/3 F#4/1 A4/4|G4/2 D4/2 B3/2 D4/2|E4/3 G4/1 B3/4|C4/2 E4/2 G4/3 E4/1|F#4/2 A4/2 F#4/2 D4/2|G4/4 D4/2 B3/2|G3/6 r/2'], B: ['Em|C|G|D|Em|C|D|D'], rhythm: RING, verse: { a: 'arp', bj: 1, b: 'root', d: 'half' }, pre: 'fiddle', solo: 'fiddle', acoustic: 1 },
-{ id: 'recliner', genre: 'Living room doom', name: 'King of the Recliner', bpm: 72, key: [0, 1], hook: 'gl', bell: 1, riff: 'C2/2 r/1 C2/1 Eb2/1 F2/1 Eb2/1 C2/1|C2/2 r/1 C2/1 F#2/1 F2/1 Eb2/2',
-  V: ['C5|C5|C5|C5|C5|C5|C5|C5', 'G3/2 Eb3/1 C3/1 Eb3/2 F3/2|G3/4 r/4|C4/2 Bb3/1 G3/1 F3/2 Eb3/2|C3/6 r/2|G3/1 Bb3/1 C4/2 Eb4/2 C4/2|Bb3/3 G3/1 F3/2 r/2|Eb4/2 C4/1 Bb3/1 G3/2 Bb3/2|C4/6 r/2'],
-  C: ['Ab|Eb|Bb|Cm|Ab|Eb|Bb|G', 'C4/2 Eb4/2 Ab4/3 G4/1|G4/3 Eb4/1 Bb3/4|D4/2 F4/2 Bb4/2 F4/2|Eb4/3 D4/1 C4/4|Eb4/2 C4/2 Ab4/3 Eb4/1|G4/2 Eb4/2 Bb3/2 G4/2|F4/3 D4/1 Bb3/2 D4/2|D4/4 B3/2 G3/2'], B: ['Cm|Cm|Ab|Ab|Fm|Fm|G|G'], rhythm: PUSH, verse: { rf: 1, d: 'tom' }, pre: 'choir' },
 ];
 const FORM = ['I', 'V', 'V', 'C', 'V', 'C', 'B', 'C', 'C', 'O'];
 for (const s of SONGS) { s.bt ??= 4; s.sw ??= .5; s.riffT = tune(s.riff); s.P = {}; for (const k of 'VCB') s.P[k] = { ch: chords(s[k][0]), mel: tune(s[k][1]) }; s.P.I = { ch: s.P.V.ch.slice(0, 4), mel: s.P.C.mel.slice(0, 4), hc: s.P.C.ch.slice(0, 4) }; s.P.O = { ch: [...s.P.C.ch.slice(0, 3), [{ r: s.key[0], t: s.key[1] ? KIND.m : KIND[''] }]] }; if (s.hook) s.P.I.ch = s.P.I.hc; let v = 0, c = 0; s.order = (s.form || FORM).flatMap((k, j, FORM) => { const pass = k === 'V' ? v++ : k === 'C' ? c++ : 0; return s.P[k].ch.map((_, i) => ({ k, i, pass, last: i === s.P[k].ch.length - 1, nk: FORM[(j + 1) % FORM.length] })); }); }
@@ -179,5 +179,6 @@ class Deck {
   hush(on) { if (!this.tape || !this.song) return; if (on) this.el.pause(); else if (!this.done) this.el.play().catch(() => {}); }
   step() { const S = this.song; if (!S) return; const c = cycle(S), x = this.ctx.currentTime; if (this.tape) { if (this.done || this.pos - this.base >= c) { this.base += c; this.done = false; this.el.currentTime = .1; this.el.play().catch(() => {}); } return; }
     const L = this.live; if (L.next < x - .5) L.next = x + .1; const end = x + total(S) - L.pos; if (L.pos >= c) { this.base += c; L.bar = 0; L.next = x + .1; L.st = {}; } else L.schedule(Math.min(x + 1, end - .01)); } }
+for (const id of ['minivan', 'grill', 'lawyer', 'swipe', 'bobber', 'recliner']) SONGS.find(s => s.id === id).fresh = true;
 window.Juke = { SONGS, Player, USES, Deck, total, cycle };
 }
