@@ -2,8 +2,8 @@
 {
 const T = THREE, { L, W, R, FLOOR: F } = Pool, V = (x, y, z) => new T.Vector3(x, y, z), $ = id => document.getElementById(id);
 const TX = L + 0.44, TZ = W + 0.44; // the closest you can stand to the table
-const rects = [[0, 0, TX, TZ], [0, -3.15, 2.62, 0.72], [-4.25, -2.2, 0.62, 0.68]];
-const discs = [-1.6, -0.55, 0.5, 1.55].map(x => [x, -2.3, 0.4]); for (const x of [-3, 3]) discs.push([x, 3.1, 0.58], [x - 0.62, 3.1, 0.38], [x + 0.62, 3.1, 0.38]);
+const rects = [[0, 0, TX, TZ], [0, -3.15, 2.62, 0.72], [-4.25, -2.2, 0.62, 0.68], [4.24, -2.2, 0.56, 0.62], [-4.28, 2.05, 0.5, 0.6]];
+const discs = [-1.6, -0.55, 0.5, 1.55].map(x => [x, -2.3, 0.4]); for (const x of [-3, 3]) discs.push([x, 3.1, 0.58], [x - 0.62, 3.1, 0.38], [x + 0.62, 3.1, 0.38]); discs.push([-.35, 3.2, .92]); for (const s of Blackjack.STOOL) discs.push([s.x, s.z, .34]);
 function push(p) { for (const [x, z, a, b] of rects) { const dx = p.x - x, dz = p.z - z; if (Math.abs(dx) < a && Math.abs(dz) < b) { if (a - Math.abs(dx) < b - Math.abs(dz)) p.x = x + Math.sign(dx || 1) * a; else p.z = z + Math.sign(dz || 1) * b; } }
   for (const [x, z, r] of discs) { const dx = p.x - x, dz = p.z - z, d = Math.hypot(dx, dz) || 1; if (d < r) { p.x = x + dx / d * r; p.z = z + dz / d * r; } } p.x = Math.max(-4.25, Math.min(4.25, p.x)); p.z = Math.max(-3.5, Math.min(3.5, p.z)); return p; }
 // nearest standing place to a point (for reaching into pockets and under the table)
@@ -78,14 +78,14 @@ let lastNod = 0; function pov(dt, c) { // also tips the head back
 window.Bar = {
   bg, sip(k) { sip = { k, t: 0 }; if (k !== 'smoke') View.rush(k === 'beer' ? .6 : 1, k === 'beer' ? 1.7 : .7); }, get sipping() { return !!sip; }, pov, whack: 0,
   bonk(a, line) { a.dizzy = 2.6; a.act('sad', 1.1); a.lv[0] -= 9; if (line) say(a, pick(['Ow! My good eye!', 'You hit like a tumbleweed!', 'Do that again and I\'m callin\' the horse.', 'That was my drinkin\' arm!', 'I had that comin\'.']), 2.6); },
-  front, taunts: Object.keys(JEERS), get line() { return bub.textContent; },
+  shout(a, text, t = 2.4) { say(a, text, t); jeer = true; }, front, taunts: Object.keys(JEERS), get line() { return bub.textContent; },
   taunt(seat, k, line) { const a = crew[seat]; if (!a || !JEERS[k]) return; who = a; btime = 2.6; jeer = true; bub.textContent = JEERS[k][line % JEERS[k].length]; a.act(k, 2.5); if (Math.random() < .5) guests.forEach(g => Math.random() < .4 && g.a.act('laugh', 1.6)); },
   avoid(p, seat) { if (foe) { const dx = p.x - foe.x, dz = p.z - foe.z, d = Math.hypot(dx, dz) || .01; if (d < .85) { p.x = foe.x + dx / d * .85; p.z = foe.z + dz / d * .85; } } crew.forEach((a, i) => { if (!a || i === seat || a === foe) return; const dx = p.x - a.x, dz = p.z - a.z, d = Math.hypot(dx, dz) || .01; if (d < .55) { p.x = a.x + dx / d * .55; p.z = a.z + dz / d * .55; } }); },
   push, stance, standAt, say, keeper, crew, get guests() { return guests; },
   react(k) { const g = pick(guests); if (g) say(g.a, pick(LINES[k]), 2.4); if (k !== 'foul' && k !== 'off') guests.forEach(q => q !== g && Math.random() < .5 && q.a.act('cheer', 1.1)); },
   route, gang(k) { guests.forEach(g => Math.random() < .7 && g.a.act('cheer', k)); }, order(i, x, z) { return new Promise(r => { orders[i] = { x, z, r }; setTimeout(() => { if (orders[i]?.r === r) orders[i] = null; r(); }, 9000); }); },
   // what can be done from here
-  near(p) { const o = []; if (Math.abs(p.x) < 2.7 && p.z < -1.55) o.push('bar'); if (Math.hypot(p.x + 4.25, p.z + 2.2) < 1.3) o.push('music'); if (Math.abs(p.x) < TX + .4 && Math.abs(p.z) < TZ + .4) o.push('table'); let g = null, d = 1.25; for (const q of guests) { const e = Math.hypot(q.s[0] - p.x, q.s[1] - p.z); if (e < d) { d = e; g = q; } } return { o, guest: g }; },
+  near(p) { const o = []; if (Math.abs(p.x) < 2.7 && p.z < -1.55) o.push('bar'); if (Math.hypot(p.x + 4.25, p.z + 2.2) < 1.3) o.push('music'); if (Math.hypot(p.x - 4.24, p.z + 2.2) < 1.35) o.push('slot'); if (Math.hypot(p.x + 4.28, p.z - 2.05) < 1.25) o.push('cigs'); if (Math.hypot(p.x + .35, p.z - 2.75) < 1.65 && p.z > 1.3) o.push('cards'); if (Math.abs(p.x) < TX + .4 && Math.abs(p.z) < TZ + .4) o.push('table'); let g = null, d = 1.25; for (const q of guests) { const e = Math.hypot(q.s[0] - p.x, q.s[1] - p.z); if (e < d) { d = e; g = q; } } return { o, guest: g }; },
   all: () => all, near2(p) { return Math.abs(p.x) < 2.7 && p.z < -1.55; }, chat(g) { say(g ? g.a : keeper, pick(LINES[g ? 'guest' : 'keeper']), 4); },
   update(dt, t, c) { // c: { ids, G, sim, me, walk, my, remote, aim, hide, cueBall, menu, fp, cam, guest }
     const ids = c.ids; seatGuests(ids.filter(Boolean)); const G = c.G;
@@ -95,6 +95,7 @@ window.Bar = {
       a.hn[0].cut(p && p.lf || ''); if (c.mini && i === 0) { if (!c.mini.both) a.g.visible = false; return; }
       a.floor = F; if (c.duel) { const s = i === c.left ? 1 : -1, f = c.duel.f[i], q = 1 - Math.exp(-dt * 10), lunge = f.a === 'swing' || f.a === 'recover' ? .2 : f.a === 'hurt' || f.a === 'ko' ? -.16 : 0; a.g.visible = true; a.sp = 0; a.at(a.x + (s * (.62 - lunge) - a.x) * q, a.z + (2.2 - a.z) * q, -s * Math.PI / 2); if (f.a === 'stun' || f.a === 'ko') a.dizzy = Math.max(a.dizzy || 0, .3); const e = crew[1 - i]; a.update(dt, { bac: 0, duel: f, look: e ? V(e.x, F + 1, e.z) : null }); return; }
       if (c.brawl && c.brawl.foe === a) { fighter(a, c, dt); return; }
+      const st = c.sits && !c.menu && c.sits[i]; if (st) { a.sp = 0; a.at(st.x, st.z, st.r); a.g.visible = i !== c.hide; a.update(dt, { ...o, seat: .54, look: V(-.35, F + .9, 3.2) }); return; }
       if (c.menu) { if (i === 0) { a.at(1.0, 1.55, .22); a.sp = 0; a.g.visible = true; a.update(dt, { ...o, look: c.cam.position }); } else { a.g.visible = false; } return; }
       a.g.visible = i !== c.hide; const jeering = a.poseT > 0 && JEERS[a.pose];
       if (c.view && i !== c.hide && !active && !orders[i] && !jeering) { // whoever is waiting stands where you can see them
