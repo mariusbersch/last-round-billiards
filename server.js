@@ -1,5 +1,6 @@
 // Serves the game and relays live state between the players at a table.
 import { createServer } from 'node:http';
+import { randomBytes } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { extname, join, normalize, sep } from 'node:path';
@@ -27,17 +28,19 @@ const server = createServer(async (req, res) => {
   } catch { res.writeHead(404).end('Not found'); }
 });
 
-// room name -> Map(client key -> { ws, state })
+// room name -> Map(secret key -> { ws, state, id }). The key is the client's own secret and never leaves the server:
+// the others only ever see the public id, so nobody can connect as somebody else and take their seat.
 const rooms = new Map();
 const wss = new WebSocketServer({ noServer: true, maxPayload: MAX_STATE });
 const tell = (room, except, msg) => { const text = JSON.stringify(msg); for (const [key, p] of room) if (key !== except && p.ws.readyState === 1) p.ws.send(text); };
+const newId = () => randomBytes(8).toString('hex');
 
 server.on('upgrade', (req, socket, head) => {
   const refuse = () => socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');
   let url, origin;
   try { url = new URL(req.url, 'http://x'); origin = new URL(req.headers.origin).host; } catch { return refuse(); }
   const name = url.searchParams.get('room') || '', key = url.searchParams.get('key') || '';
-  if (url.pathname !== '/room' || origin !== req.headers.host || !/^[a-z0-9-]{1,32}$/.test(name) || !/^[a-z0-9]{1,24}$/.test(key)) return refuse();
+  if (url.pathname !== '/room' || origin !== req.headers.host || !/^[a-z0-9-]{1,32}$/.test(name) || !/^[a-z0-9]{20,64}$/.test(key)) return refuse();
   const room = rooms.get(name);
   if (room ? room.size >= MAX_PEERS && !room.has(key) : rooms.size >= MAX_ROOMS) return refuse();
   wss.handleUpgrade(req, socket, head, ws => seat(ws, name, key));
@@ -46,11 +49,11 @@ server.on('upgrade', (req, socket, head) => {
 function seat(ws, name, key) {
   let room = rooms.get(name);
   if (!room) rooms.set(name, room = new Map());
-  const old = room.get(key), me = { ws, state: old?.state ?? {} };
+  const old = room.get(key), me = { ws, state: old?.state ?? {}, id: old?.id ?? newId() };
   room.set(key, me); // a reload takes over its old seat instead of leaving a ghost
   old?.ws.close(4000, 'replaced');
   ws.alive = true;
-  ws.send(JSON.stringify({ all: [...room].filter(([k]) => k !== key).map(([k, p]) => [k, p.state]) }));
+  ws.send(JSON.stringify({ all: [...room].filter(([k]) => k !== key).map(([, p]) => [p.id, p.state]) }));
   let count = 0, since = Date.now();
   ws.on('pong', () => { ws.alive = true; });
   ws.on('error', () => {});
@@ -63,12 +66,12 @@ function seat(ws, name, key) {
     const next = { ...me.state, ...patch };
     if (JSON.stringify(next).length > MAX_STATE) return ws.close(1009, 'too big');
     me.state = next;
-    tell(room, key, { set: key, patch });
+    tell(room, key, { set: me.id, patch });
   });
   ws.on('close', () => {
     if (room.get(key) !== me) return;
     room.delete(key);
-    if (room.size) tell(room, key, { left: key }); else rooms.delete(name);
+    if (room.size) tell(room, key, { left: me.id }); else rooms.delete(name);
   });
 }
 
