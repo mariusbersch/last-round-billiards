@@ -19,6 +19,13 @@ window.CAST = [
 ];
 const KEEP = { id: 'walrus', name: 'Walrus Walt', c: '#7d5b4e', m: '#c4a18a', shirt: '#d9cdb4', walrus: 1, hat: 'cowboy', hc: '#33241c', big: 1.3, star: 1, scar: [-.6, .3, .3], es: [.8, 1.05], stub: 1, black: 1 };
 
+// the law: not in the cast, nobody can play them
+window.LAW = [
+  { id: 'sheriff', name: 'Sheriff Barker', c: '#8a5a34', m: '#e6d3b0', shirt: '#2c3e63', ear: 'flop', snout: 1.5, tail: 'stub', hat: 'cowboy', hc: '#efe6d0', big: 1.2, star: 1, stubble: 1, es: [.85, .95] },
+  { id: 'deputy1', name: 'Deputy Mittens', c: '#6b6f78', m: '#e9e6df', shirt: '#2c3e63', ear: 'point', tail: 'ring', tc: '#33363d', hat: 'cowboy', hc: '#8a6a44', star: 1, es: [1.1, 1.1] },
+  { id: 'deputy2', name: 'Deputy Slim', c: '#c9a56a', m: '#f0e2c2', shirt: '#2c3e63', ear: 'round', snout: 1.2, hat: 'cowboy', hc: '#8a6a44', star: 1, slump: .06 },
+];
+
 class Noodle { // a soft tube bent along a curve, rebuilt every frame
   constructor(r, m, parent, n = 9, k = 8) { Object.assign(this, { r, n, k }); const g = this.g = new T.BufferGeometry(), ix = [];
     this.p = new Float32Array(n * k * 3); this.q = new Float32Array(n * k * 3); g.setAttribute('position', new T.BufferAttribute(this.p, 3)); g.setAttribute('normal', new T.BufferAttribute(this.q, 3));
@@ -39,7 +46,7 @@ const holdOf = d => { if (!d.side || d.flat) return HOLD[d.a] || HOLD.idle; cons
 const HOLD = { idle: [[-.13, .72, .28], [.22, .92, .3]], recover: [[.12, .78, .4], [.55, -.1, .8]], wind: [[-.3, 1.02, -.04], [-.4, .62, -.68]], swing: [[.06, .9, .42], [.2, .02, .98]], parry: [[-.26, 1.0, .36], [.98, .2, .05]], stun: [[-.25, .55, .2], [-.6, -.62, .3]], hurt: [[-.25, .6, .15], [-.5, .5, -.3]], ko: [[-.3, .7, .1], [-.7, .6, 0]] };
 const TAUNT = { dance: 1, laugh: 1, clap: 1, chicken: 1, wiggle: 1, yawn: 1 };
 class Animal {
-  constructor(id) { const s = this.s = id === 'walrus' ? KEEP : CAST.find(c => c.id === id) || CAST[0]; this.id = s.id;
+  constructor(id) { const s = this.s = id === 'walrus' ? KEEP : CAST.find(c => c.id === id) || LAW.find(c => c.id === id) || CAST[0]; this.id = s.id;
     const G = this.g = new T.Group(); G.scale.setScalar(s.big || 1); scene.add(G); this.t = Math.random() * 50; this.x = this.z = this.rot = this.sp = this.ph = 0; this.floor = -.82; this.pose = ''; this.poseT = 0; this.blink = 2;
     this.lean = [0, 0]; this.lv = [0, 0]; this.hv = [V(0, 0, 0), V(0, 0, 0)];
     const put = (geo, c, x, y, z, sx, sy, sz, par, line) => { const m = new T.Mesh(geo, typeof c === 'string' ? mat(c) : c); m.position.set(x, y, z); m.scale.set(sx, sy ?? sx, sz ?? sx); m.castShadow = true; par.add(m); if (line) { const o = new T.Mesh(geo, ink); o.scale.setScalar(line); if (geo === bean) o.position.y = -.51 * (line - 1) / 2; m.add(o); } return m; };

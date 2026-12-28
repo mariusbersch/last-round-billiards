@@ -18,7 +18,7 @@ const icon = (g, k, x, y, s) => { g.save(); g.translate(x, y); g.scale(s / 100, 
 const STRIP = ['cherry', 'boot', 'star', 'cherry', 'heart', 'boot', 'truck', 'cherry', 'bell', 'star', 'cherry', 'boot', 'heart', 'truck', 'star', 'cherry', 'boot', 'bell'], N = STRIP.length, PAY = { cherry: 5, boot: 10, star: 18, bell: 35, truck: 100, heart: 0 };
 
 // ---- slot machine
-const S = new T.Group(); S.position.set(4.24, F, -2.2); S.rotation.y = -Math.PI / 2; root.add(S);
+const S = new T.Group(); S.position.set(6.64, F, -2.2); S.rotation.y = -Math.PI / 2; root.add(S);
 put(S, box(.74, .1, .56), '#3a1420', 0, .05); put(S, box(.68, 1.36, .5), '#b5202c', 0, .76, 0, { roughness: .35 }); const dome = put(S, cyl(.34, .34, .5, 36), '#b5202c', 0, 1.44, 0, { roughness: .35 }); dome.rotation.x = Math.PI / 2;
 put(S, box(.6, .4, .04), '#e8b04a', 0, 1.14, .25, { roughness: .3, metalness: .4 }); put(S, box(.55, .34, .02), INK, 0, 1.14, .268);
 const reels = [-1, 0, 1].map(i => { const map = pic(128, N * 128, g => { g.fillStyle = '#fff6e2'; g.fillRect(0, 0, 128, N * 128); STRIP.forEach((k, c) => { icon(g, k, 14, c * 128 + 14, 100); g.fillStyle = '#d8c39a'; g.fillRect(0, c * 128 - 1, 128, 2); }); }); map.wrapT = T.RepeatWrapping; map.repeat.y = 1.9 / N; const m = put(S, new T.PlaneGeometry(.165, .305), flat(map), i * .178, 1.14, .281); m.castShadow = false; return { map, p: 3 + i * 5, from: 0, to: 0, t: 9, d: 1 }; });
@@ -32,7 +32,7 @@ const bulbs = Array.from({ length: 13 }, (_, i) => { const a = Math.PI * i / 12,
 // ---- cigarette machine
 const BRANDS = [{ id: 'd', name: 'Dusty Trail', col: '#c98a45', top: '#fff3dc', n: 5, price: 4, burn: 30, note: 'burns 30 s' }, { id: 'l', name: 'Long Rider', col: '#2f6f8f', top: '#ffd23f', n: 5, price: 7, burn: 45, note: 'burns 45 s' }, { id: 'c', name: 'Loose Cannon', col: '#a3202e', top: '#250b14', n: 5, price: 2, burn: 22, note: 'may go bang' }];
 const pack = (g, b, x, y, w, h) => { g.lineWidth = w * .03; g.strokeStyle = INK; g.fillStyle = b.col; g.fillRect(x, y, w, h); g.fillStyle = b.top; g.fillRect(x, y, w, h * .24); g.strokeRect(x, y, w, h); g.save(); g.translate(x + w / 2, y + h * .52); const s = w / 100; g.scale(s, s); g.lineWidth = 4; g.lineJoin = 'round'; if (b.id === 'd') { ell(g, 0, 4, 24, 24, '#ffd98a'); poly(g, '#8a4a25', [-38, 28], [-14, -2], [2, 14], [16, 0], [38, 28]); } else if (b.id === 'l') { poly(g, '#fff3dc', [-34, 26], [-4, -26], [4, -26], [34, 26]); g.fillStyle = INK; for (const [y0, w0] of [[-16, 2], [-2, 4], [14, 6]]) g.fillRect(-w0 / 2, y0, w0, 9); } else { ell(g, -2, 8, 23, 23, '#3a3036'); g.beginPath(); g.moveTo(12, -10); g.quadraticCurveTo(20, -26, 32, -20); g.stroke(); poly(g, '#ffd23f', [30, -34], [35, -24], [46, -22], [37, -15], [38, -4], [30, -12], [21, -8], [25, -19]); } g.restore(); g.fillStyle = b.id === 'c' ? '#ffd23f' : '#fff3dc'; g.textAlign = 'center'; const [p, q] = b.name.split(' '); g.font = FONT(w * .2); g.fillText(p, x + w / 2, y + h * .84, w * .9); g.fillText(q, x + w / 2, y + h * .97, w * .9); };
-const C = new T.Group(); C.position.set(-4.28, F, 2.05); C.rotation.y = Math.PI / 2; root.add(C);
+const C = new T.Group(); C.position.set(-6.68, F, 2.05); C.rotation.y = Math.PI / 2; root.add(C);
 put(C, box(.72, .1, .46), '#250b14', 0, .05); put(C, box(.68, 1.5, .4), '#1f7f78', 0, .84, 0, { roughness: .4 }); put(C, box(.72, .06, .44), '#e8b04a', 0, 1.6, 0, { metalness: .4, roughness: .3 });
 put(C, new T.PlaneGeometry(.62, .19), flat(pic(620, 190, g => { g.fillStyle = '#250b14'; g.fillRect(0, 0, 620, 190); g.fillStyle = '#ffd98a'; g.textAlign = 'center'; g.font = FONT(100); g.fillText('SMOKES', 310, 130, 560); })), 0, 1.45, .202).castShadow = false;
 put(C, new T.PlaneGeometry(.62, .56), flat(pic(930, 840, g => { g.fillStyle = '#fff0cf'; g.fillRect(0, 0, 930, 840); BRANDS.forEach((b, i) => { const x = 28 + i * 300; pack(g, b, x + 20, 30, 234, 380); g.fillStyle = INK; g.textAlign = 'center'; g.font = FONT(64); g.fillText(b.n + ' for ' + b.price, x + 137, 500); g.font = FONT(42); g.fillStyle = '#8a3b22'; g.fillText(b.note, x + 137, 556, 270); g.fillStyle = '#e8b04a'; g.beginPath(); g.arc(x + 137, 700, 74, 0, 7); g.fill(); g.lineWidth = 10; g.strokeStyle = INK; g.stroke(); }); })), 0, 1.05, .202).castShadow = false;
@@ -42,12 +42,12 @@ const packs = BRANDS.map(b => { const m = new T.Mesh(box(.085, .13, .035), [0, 1
 
 let spin = null, pullT = 9, party = 0, sell = null, coinG = cyl(.022, .022, .006, 14); coinG.rotateX(.6);
 const show = r => { r.map.offset.y = 1 - (r.p + .5) / N - r.map.repeat.y / 2; }; reels.forEach(show);
-window.Machines = { root, STRIP, PAY, BRANDS, slotAt: { x: 4.24, z: -2.2 }, cigAt: { x: -4.28, z: 2.05 }, get busy() { return !!spin; },
+window.Machines = { root, STRIP, PAY, BRANDS, slotAt: { x: 6.64, z: -2.2 }, cigAt: { x: -6.68, z: 2.05 }, get busy() { return !!spin; },
   roll() { return [0, 1, 2].map(() => Math.random() * N | 0); },
   pays(s) { const k = s.map(i => STRIP[i]), n = x => k.filter(y => y === x).length; if (k[0] === k[1] && k[1] === k[2]) return PAY[k[0]]; return n('truck') === 2 ? 5 : n('cherry') === 2 ? 2 : 0; },
   pull(stops, S_) { if (spin) return; pullT = 0; spin = { stops, ...S_ }; reels.forEach((r, i) => { r.from = r.p % N; r.to = Math.ceil(r.from / N) * N + N * (2 + i) + stops[i]; r.t = -.32; r.d = 1.15 + i * .62; r.hit = false; }); },
   celebrate(t) { party = t; },
-  shower(n) { const at = V(4.24 - .34, F + .5, -2.2); Toss.burst(at, ['#ffd23f', '#f2a93b', '#ffe89a'], n, coinG); },
+  shower(n) { const at = V(6.64 - .34, F + .5, -2.2); Toss.burst(at, ['#ffd23f', '#f2a93b', '#ffe89a'], n, coinG); },
   vend(i) { sell = { i, t: 0 }; },
   step(dt, t, sound) { pullT += dt; lever.rotation.x = pullT < .28 ? pullT / .28 * 1.15 : Math.max(0, 1.15 - (pullT - .28) * 3.4); party = Math.max(0, party - dt);
     if (spin) { let all = true; reels.forEach(r => { r.t += dt; const u = Math.max(0, Math.min(1, r.t / r.d)); if (u < 1) { all = false; const b = 1 - (1 - u) ** 2.4; r.p = r.from + (r.to + .22 - r.from) * b; r.map.repeat.y = 1.9 / N; } else { const o = r.t - r.d; r.p = r.to + .22 * Math.exp(-o * 14) * Math.cos(o * 26); if (!r.hit) { r.hit = true; sound('thunk'); } if (o < .25) all = false; else r.p = r.to; } show(r); }); spin.click = (spin.click || 0) - dt; if (!all && spin.click < 0) { spin.click = .07; sound('tick2'); } if (all) { const d = spin.done; reels.forEach(r => { r.p = r.to % N; show(r); }); spin = null; d?.(); } }

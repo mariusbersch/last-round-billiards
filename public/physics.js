@@ -23,7 +23,7 @@
   }
 
   const NOSE = R * 1.27, TOP = 0.046, EDGE_X = L + 0.17, EDGE_Y = W + 0.17, FLOOR = -0.82; // heights are for the ball's underside
-  const ROOM_X = 4.5, ROOM_Y = 3.8, BAR_Y = 2.7, BAR_X = 2.35, E_SLATE = 0.5;
+  const ROOM_X = 6.75, ROOM_Y = 4.45, BAR_Y = 3.38, BAR_X = 2.35, E_SLATE = 0.5;
 
   // rail: how much speed a cushion gives back. fade: how much less it gives at high speed. tilt: sideways pull in m/s2.
   const TABLES = [
@@ -36,8 +36,9 @@
   ];
   const table = id => TABLES.find(t => t.id === id) || TABLES[0];
 
+  const PLACES = [-2.3, 2.3]; // the two tables stand side by side
   class Sim {
-    constructor(pos, tb) {
+    constructor(pos, tb, at = 0) { this.ox = PLACES[at ? 1 : 0];
       const q = table(tb); this.k = { rail: q.rail ?? 1.03, fade: q.fade ?? 0.016, roll: q.roll ?? MU_ROLL, slide: q.slide ?? MU_SLIDE, grip: q.grip ?? MU_RAIL, spin: q.spin ?? SPIN_DECAY, tilt: q.tilt || null }; // pos: [[x, y, onTable], ...], index 0 is the cue ball
       this.b = pos.map(p => ({ x: p[0], y: p[1], z: 0, on: !!p[2], vx: 0, vy: 0, vz: 0, wx: 0, wy: 0, wz: 0, mv: false, off: false }));
       this.t = 0; this.ev = []; this.first = -1; this.potted = []; this.railAfter = false; this.air = 0;
@@ -116,8 +117,8 @@
       return true;
     }
     room(q) { // a ball on the floor bounces off walls and the bar
-      const w = (k, lim) => { if (q[k] > lim) { q[k] = lim; if (q['v' + k] > 0) q['v' + k] *= -0.5; } else if (q[k] < -lim) { q[k] = -lim; if (q['v' + k] < 0) q['v' + k] *= -0.5; } };
-      w('x', ROOM_X); w('y', ROOM_Y); if (q.y > BAR_Y && abs(q.x) < BAR_X) { q.y = BAR_Y; if (q.vy > 0) q.vy *= -0.5; }
+      const w = (k, lo, hi) => { if (q[k] > hi) { q[k] = hi; if (q['v' + k] > 0) q['v' + k] *= -0.5; } else if (q[k] < lo) { q[k] = lo; if (q['v' + k] < 0) q['v' + k] *= -0.5; } };
+      w('x', -ROOM_X - this.ox, ROOM_X - this.ox); w('y', -ROOM_Y, ROOM_Y); if (q.y > BAR_Y && abs(q.x + this.ox) < BAR_X) { q.y = BAR_Y; if (q.vy > 0) q.vy *= -0.5; }
     }
     rails(i) {
       const q = this.b[i];
@@ -173,5 +174,5 @@
     pos() { return this.b.map(q => q.on && !q.off && q.z < 0.02 ? [+q.x.toFixed(5), +q.y.toFixed(5), 1] : [0, 0, 0]); }
     get left() { return this.b.map((q, i) => i).filter(i => this.b[i].on && (this.b[i].off || this.b[i].z >= 0.02)); } // balls that left the table
   }
-  root.Pool = { Sim, TABLES, table, R, L, W, DT, pockets, segs, cushions, FLOOR };
+  root.Pool = { PLACES, Sim, TABLES, table, R, L, W, DT, pockets, segs, cushions, FLOOR };
 })(typeof window !== 'undefined' ? window : globalThis);
