@@ -32,7 +32,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:
 .gauge i{position:absolute;left:0;top:0;bottom:0;background:var(--beer);border-radius:9px;opacity:.92}
 .state{font-size:13px;font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mid{display:flex;flex-direction:column;gap:6px}
-#mid button{min-width:62px;padding:6px 10px;font-size:15px}
+#mid button{min-width:62px;padding:6px 10px;font-size:15px}#quitB{position:absolute;left:calc(max(12px,env(safe-area-inset-left)) + 98px);top:calc(max(12px,env(safe-area-inset-top)) + 104px);font-size:14px;padding:5px 12px;min-height:40px;pointer-events:auto;white-space:nowrap}#quitB.sure{background:var(--red);z-index:9}#hud.brawl #quitB,#hud.nab #quitB,#hud.mini #quitB{display:none}
 #toast{position:absolute;left:50%;top:128px;transform:translateX(-50%);background:var(--foam);color:var(--wine);font:400 19px 'Lilita One',system-ui;padding:8px 18px;border-radius:14px;text-align:center;max-width:86vw;width:max-content;transition:opacity .25s}
 #toast:empty{opacity:0;transition:none}
 #pip{position:fixed;pointer-events:none;border:4px solid var(--beer);border-radius:14px;box-shadow:0 0 0 5px var(--wine);display:flex;align-items:end;justify-content:center;text-align:center;font:700 15px/1.25 'Nunito Sans',system-ui;text-shadow:0 1px 2px #000,0 0 7px #000;padding:8px}
@@ -105,6 +105,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:
   <div id="np" aria-hidden="true"><canvas></canvas><div><small>On the jukebox</small><b></b><span></span></div></div>
   <div id="won" hidden><img id="wonP" alt=""><div id="wonR"><b id="wonN"></b><p id="wonT"></p><span id="wonC"></span><div id="wonL" hidden></div><div class="row"><button id="wonA" class="go">Again</button><button id="wonW">Look around</button><button id="wonM">Menu</button></div></div></div>
   <div id="ask" role="alertdialog" aria-labelledby="askT" hidden><img id="askP" alt=""><div><b id="askT"></b><div class="row"><button id="askY" class="go" data-key="Y">Accept</button><button id="askN" data-key="N">No thanks</button></div></div></div>
+  <button id="quitB" hidden>Give up</button>
   <button id="coneB" hidden>Beer for everyone, 10 coins</button>
   <div id="toast" role="status"></div>
   <div id="spin" class="grab" role="slider" aria-label="Spin: where the cue tip hits the ball" tabindex="0"><div id="dot"></div></div>
@@ -206,6 +207,7 @@ button:not(:disabled):active{transform:translateY(3px);box-shadow:0 0 0 #14050a9
       <li>Pick your bridge hand before the game. For jump shots everyone goes up on their fingertips.</li>
       <li>Every game draws a house rule: after a foul the white goes on the line, or anywhere on the table. The six tables play differently.</li>
       <li>If the white drops or flies off, whoever is next has to fetch it and carry it back.</li>
+      <li>Give up (U, twice) ends the round for you at any time. The other player wins it and gets the coins.</li>
       <li>Walk gets you up from the table in first person. Look at the shot, crouch to ball height, then shoot from where you stand.</li>
       <li>While walking, put the small circle on a ball, the cloth or a rail and press Mark, or just tap the spot. The chalk dot stays until the next shot. Mark it again to remove it.</li>
       <li>Don't take forever. After 20 seconds of aiming the pub grumbles, after 30 things fly, after 45 Walt counts down from five and gives you a shove, and your cue goes off. Practise has no clock.</li></ul></details><details><summary>Drinks and smokes</summary><ul>
@@ -245,5 +247,5 @@ button:not(:disabled):active{transform:translateY(3px);box-shadow:0 0 0 #14050a9
   </section>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-<script src="room.js?v=569050e8"></script><script src="physics.js?v=89d2516e"></script><script src="scene.js?v=72fd31d0"></script><script src="hands.js?v=f5c464d0"></script><script src="music.js?v=c4a0504e"></script><script src="animals.js?v=6c9bdff6"></script><script src="toss.js?v=e48e4aa1"></script><script src="blackjack.js?v=c663816a"></script><script src="bar.js?v=328f4c0f"></script><script src="covers.js?v=4429b225"></script><script src="jukebox.js?v=ba08078a"></script><script src="decor.js?v=817dd00b"></script><script src="events.js?v=00325aaf"></script><script src="posse.js?v=f2b1071e"></script><script src="ruckus.js?v=88190c59"></script><script src="machines.js?v=f9af5988"></script><script src="pubgames.js?v=436a576d"></script><script src="game.js?v=1a214b6d"></script>
+<script src="room.js?v=569050e8"></script><script src="physics.js?v=89d2516e"></script><script src="scene.js?v=72fd31d0"></script><script src="hands.js?v=f5c464d0"></script><script src="music.js?v=c4a0504e"></script><script src="animals.js?v=6c9bdff6"></script><script src="toss.js?v=e48e4aa1"></script><script src="blackjack.js?v=c663816a"></script><script src="bar.js?v=328f4c0f"></script><script src="covers.js?v=4429b225"></script><script src="jukebox.js?v=ba08078a"></script><script src="decor.js?v=817dd00b"></script><script src="events.js?v=00325aaf"></script><script src="posse.js?v=f2b1071e"></script><script src="ruckus.js?v=88190c59"></script><script src="machines.js?v=f9af5988"></script><script src="pubgames.js?v=436a576d"></script><script src="game.js?v=28711953"></script>
 </body></html>
